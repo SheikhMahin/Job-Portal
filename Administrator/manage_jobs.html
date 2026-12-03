@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Jobs - JobPortal Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+      <a href="manage_users.html" class="logo">Job<span>Portal</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="manage_users.html">Manage Users</a></li>
+          <li><a href="manage_jobs.html" class="active">Manage Jobs</a></li>
+          <li><a href="manage_applications.html">Manage Applications</a></li>
+          <li><a href="account_settings.html">Account Settings</a></li>
+        </ul>
+      </nav>
+      <div class="admin-box">
+        <span class="admin-name">Sajidul Haque</span>
+        <span class="admin-id">ADM-01</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="page-title">
+        <h1>Manage Jobs</h1>
+        <p>Approve new job posts, archive old listings, or remove invalid jobs.</p>
+      </div>
+
+      <!-- Job List -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>All Job Posts</h2>
+            <p>Filter job listings by category or status.</p>
+          </div>
+          <form id="admin-job-filter-form" action="manage_jobs.html" method="GET" class="filter-form" novalidate>
+            <div class="filter-field">
+              <label for="search-job">Search</label>
+              <input type="search" id="search-job" name="search" maxlength="100" placeholder="JOB-101, Developer">
+            </div>
+            <div class="filter-field">
+              <label for="filter-category">Category</label>
+              <select id="filter-category" name="category">
+                <option value="all">All Categories</option>
+                <option value="Web Development">Web Development</option>
+                <option value="IT &amp; Network">IT &amp; Network</option>
+                <option value="Design">Design</option>
+                <option value="Data &amp; Analytics">Data &amp; Analytics</option>
+                <option value="Software Testing">Software Testing</option>
+                <option value="Database">Database</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="filter-job-status">Status</label>
+              <select id="filter-job-status" name="status">
+                <option value="all">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Active">Active</option>
+                <option value="Expired">Expired</option>
+                <option value="Draft">Draft</option>
+                <option value="Archived">Archived</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-light">Filter</button>
+            <button type="reset" class="btn btn-light">Reset</button>
+          </form>
+        </div>
+
+        <p id="admin-job-filter-msg" class="filter-msg"></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Job ID</th>
+                <th>Job Title &amp; Category</th>
+                <th>Company</th>
+                <th>Type &amp; Deadline</th>
+                <th>Applicants</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-jobs-tbody">
+              <tr>
+                <td><code>JOB-101</code></td>
+                <td><span class="main-text">Junior Web Developer</span><span class="sub-text">Web Development</span></td>
+                <td>TechBD Solutions</td>
+                <td>Full-time, Dec 30, 2026</td>
+                <td><strong>6</strong></td>
+                <td><span class="tag tag-green">Active</span></td>
+                <td><a href="#job-review">Review</a></td>
+              </tr>
+              <tr>
+                <td><code>JOB-102</code></td>
+                <td><span class="main-text">IT Support Officer</span><span class="sub-text">IT &amp; Network</span></td>
+                <td>Grameen Tech Services</td>
+                <td>Full-time, Jan 10, 2027</td>
+                <td><strong>2</strong></td>
+                <td><span class="tag tag-green">Active</span></td>
+                <td><a href="#job-review">Review</a></td>
+              </tr>
+              <tr>
+                <td><code>JOB-103</code></td>
+                <td><span class="main-text">UI/UX Design Intern</span><span class="sub-text">Design</span></td>
+                <td>PixelCraft Dhaka</td>
+                <td>Internship, Jan 20, 2027</td>
+                <td><strong>3</strong></td>
+                <td><span class="tag tag-green">Active</span></td>
+                <td><a href="#job-review">Review</a></td>
+              </tr>
+              <tr>
+                <td><code>JOB-104</code></td>
+                <td><span class="main-text">Data Analyst</span><span class="sub-text">Data &amp; Analytics</span></td>
+                <td>Bengal Data Works</td>
+                <td>Full-time, Jan 15, 2027</td>
+                <td><strong>4</strong></td>
+                <td><span class="tag tag-green">Active</span></td>
+                <td><a href="#job-review">Review</a></td>
+              </tr>
+              <tr>
+                <td><code>JOB-105</code></td>
+                <td><span class="main-text">Software QA Intern</span><span class="sub-text">Software Testing</span></td>
+                <td>DhakaSoft Ltd.</td>
+                <td>Internship, Feb 10, 2027</td>
+                <td><strong>0</strong></td>
+                <td><span class="tag tag-yellow">Pending</span></td>
+                <td><a href="#job-review">Approve</a></td>
+              </tr>
+              <tr>
+                <td><code>JOB-106</code></td>
+                <td><span class="main-text">Backend Developer (PHP)</span><span class="sub-text">Web Development</span></td>
+                <td>Metro IT Park</td>
+                <td>Part-time, Dec 15, 2026</td>
+                <td><strong>1</strong></td>
+                <td><span class="tag tag-yellow">Pending</span></td>
+                <td><a href="#job-review">Approve</a></td>
+              </tr>
+              <tr>
+                <td><code>JOB-107</code></td>
+                <td><span class="main-text">Database Assistant</span><span class="sub-text">Database</span></td>
+                <td>TechBD Solutions</td>
+                <td>Contract, Oct 30, 2026</td>
+                <td><strong>0</strong></td>
+                <td><span class="tag tag-gray">Expired</span></td>
+                <td><a href="#job-review">Archive</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Job Review Form -->
+      <section id="job-review" class="card">
+        <div class="card-head">
+          <div>
+            <h2>Review Job Post</h2>
+            <p>Approve a pending post, archive an expired job, or delete a listing.</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="admin-job-review-form" action="manage_jobs.html" method="POST" novalidate>
+            <div class="form-group">
+              <label for="job-select">Select Job</label>
+              <select id="job-select" name="job_id" required>
+                <option value="JOB-105" selected>JOB-105 - Software QA Intern (DhakaSoft Ltd.) [Pending]</option>
+                <option value="JOB-106">JOB-106 - Backend Developer (PHP) (Metro IT Park) [Pending]</option>
+                <option value="JOB-101">JOB-101 - Junior Web Developer (TechBD Solutions) [Active]</option>
+                <option value="JOB-107">JOB-107 - Database Assistant (TechBD Solutions) [Expired]</option>
+              </select>
+            </div>
+
+            <div class="radio-list">
+              <div class="radio-title">Select Action</div>
+              <label class="radio-item"><input type="radio" name="status" value="Active" checked required> Approve &amp; Publish</label>
+              <label class="radio-item"><input type="radio" name="status" value="Pending"> Keep Pending</label>
+              <label class="radio-item"><input type="radio" name="status" value="Archived"> Archive Job</label>
+              <label class="radio-item"><input type="radio" name="status" value="Delete"> Delete Job</label>
+            </div>
+
+            <div class="form-group">
+              <label for="job-notes">Review Notes</label>
+              <textarea id="job-notes" name="notes" rows="3" required minlength="10">Company details and salary range verified.</textarea>
+            </div>
+
+            <div class="form-buttons">
+              <button type="reset" class="btn btn-light">Reset</button>
+              <button type="submit" class="btn btn-primary">Submit Review</button>
+            </div>
+          </form>
+          <div id="job-review-log" class="dom-output-list"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 JobPortal. All rights reserved.</span>
+      <span>Admin Panel</span>
+    </div>
+  </footer>
+
+  <script src="validation.js"></script>
+</body>
+</html>

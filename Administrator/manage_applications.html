@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Applications - JobPortal Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+      <a href="manage_users.html" class="logo">Job<span>Portal</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="manage_users.html">Manage Users</a></li>
+          <li><a href="manage_jobs.html">Manage Jobs</a></li>
+          <li><a href="manage_applications.html" class="active">Manage Applications</a></li>
+          <li><a href="account_settings.html">Account Settings</a></li>
+        </ul>
+      </nav>
+      <div class="admin-box">
+        <span class="admin-name">Sajidul Haque</span>
+        <span class="admin-id">ADM-01</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="page-title">
+        <h1>Manage Applications</h1>
+        <p>Check submitted applications, update status, and view recent admin activity.</p>
+      </div>
+
+      <!-- Applications List -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>All Applications</h2>
+            <p>Search applications by applicant name, company, or status.</p>
+          </div>
+          <form id="admin-app-filter-form" action="manage_applications.html" method="GET" class="filter-form" novalidate>
+            <div class="filter-field">
+              <label for="search-app">Search</label>
+              <input type="search" id="search-app" name="search" maxlength="100" placeholder="APP-201, Tanvir, TechBD">
+            </div>
+            <div class="filter-field">
+              <label for="filter-app-status">Status</label>
+              <select id="filter-app-status" name="status">
+                <option value="all">All Statuses</option>
+                <option value="Applied">Applied</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Shortlisted">Shortlisted</option>
+                <option value="Selected">Selected</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-light">Filter</button>
+            <button type="reset" class="btn btn-light">Reset</button>
+          </form>
+        </div>
+
+        <p id="admin-app-filter-msg" class="filter-msg"></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>App ID</th>
+                <th>Applicant</th>
+                <th>Job &amp; Company</th>
+                <th>Applied Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-apps-tbody">
+              <tr>
+                <td><code>APP-201</code></td>
+                <td><span class="main-text">Nusrat Jahan</span><span class="sub-text">nusrat.jahan@gmail.com</span></td>
+                <td><span class="main-text">Backend Developer (PHP)</span><span class="sub-text">Metro IT Park (JOB-106)</span></td>
+                <td>Nov 20, 2026</td>
+                <td><span class="tag tag-blue">Shortlisted</span></td>
+                <td><a href="#app-update">Update</a></td>
+              </tr>
+              <tr>
+                <td><code>APP-202</code></td>
+                <td><span class="main-text">Mehedi Hasan</span><span class="sub-text">mehedi.hasan@gmail.com</span></td>
+                <td><span class="main-text">IT Support Officer</span><span class="sub-text">Grameen Tech Services (JOB-102)</span></td>
+                <td>Nov 02, 2026</td>
+                <td><span class="tag tag-yellow">Under Review</span></td>
+                <td><a href="#app-update">Update</a></td>
+              </tr>
+              <tr>
+                <td><code>APP-203</code></td>
+                <td><span class="main-text">Nusrat Jahan</span><span class="sub-text">nusrat.jahan@gmail.com</span></td>
+                <td><span class="main-text">Junior Web Developer</span><span class="sub-text">TechBD Solutions (JOB-101)</span></td>
+                <td>Oct 30, 2026</td>
+                <td><span class="tag tag-gray">Applied</span></td>
+                <td><a href="#app-update">Update</a></td>
+              </tr>
+              <tr>
+                <td><code>APP-204</code></td>
+                <td><span class="main-text">Sadia Afrin</span><span class="sub-text">sadia.afrin@gmail.com</span></td>
+                <td><span class="main-text">Junior Web Developer</span><span class="sub-text">TechBD Solutions (JOB-101)</span></td>
+                <td>Oct 26, 2026</td>
+                <td><span class="tag tag-green">Selected</span></td>
+                <td><a href="#app-update">Update</a></td>
+              </tr>
+              <tr>
+                <td><code>APP-205</code></td>
+                <td><span class="main-text">Sadia Afrin</span><span class="sub-text">sadia.afrin@gmail.com</span></td>
+                <td><span class="main-text">Data Analyst</span><span class="sub-text">Bengal Data Works (JOB-104)</span></td>
+                <td>Oct 25, 2026</td>
+                <td><span class="tag tag-blue">Shortlisted</span></td>
+                <td><a href="#app-update">Update</a></td>
+              </tr>
+              <tr>
+                <td><code>APP-206</code></td>
+                <td><span class="main-text">Tanvir Ahmed</span><span class="sub-text">tanvir.ahmed@gmail.com</span></td>
+                <td><span class="main-text">Junior Web Developer</span><span class="sub-text">TechBD Solutions (JOB-101)</span></td>
+                <td>Oct 24, 2026</td>
+                <td><span class="tag tag-blue">Shortlisted</span></td>
+                <td><a href="#app-update">Update</a></td>
+              </tr>
+              <tr>
+                <td><code>APP-207</code></td>
+                <td><span class="main-text">Tanvir Ahmed</span><span class="sub-text">tanvir.ahmed@gmail.com</span></td>
+                <td><span class="main-text">Data Analyst</span><span class="sub-text">Bengal Data Works (JOB-104)</span></td>
+                <td>Sep 28, 2026</td>
+                <td><span class="tag tag-red">Rejected</span></td>
+                <td><a href="#app-update">Update</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Update Application Form -->
+      <section id="app-update" class="card">
+        <div class="card-head">
+          <div>
+            <h2>Update Application Status</h2>
+            <p>Change the current status of an application or remove duplicate entries.</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="admin-app-update-form" action="manage_applications.html" method="POST" novalidate>
+            <div class="form-group">
+              <label for="app-select">Select Application</label>
+              <select id="app-select" name="app_id" required>
+                <option value="APP-206">APP-206 - Tanvir Ahmed (Junior Web Developer)</option>
+                <option value="APP-207">APP-207 - Tanvir Ahmed (Data Analyst)</option>
+                <option value="APP-204">APP-204 - Sadia Afrin (Junior Web Developer)</option>
+                <option value="APP-202">APP-202 - Mehedi Hasan (IT Support Officer)</option>
+                <option value="APP-201">APP-201 - Nusrat Jahan (Backend Developer)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="app-status">New Status</label>
+              <select id="app-status" name="status" required>
+                <option value="Applied">Applied</option>
+                <option value="Under Review" selected>Under Review</option>
+                <option value="Shortlisted">Shortlisted</option>
+                <option value="Selected">Selected</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Delete">Remove Invalid Application</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="app-notes">Notes</label>
+              <textarea id="app-notes" name="notes" rows="3" required minlength="10">Updated status after checking applicant details.</textarea>
+            </div>
+
+            <div class="form-buttons">
+              <button type="reset" class="btn btn-light">Reset</button>
+              <button type="submit" class="btn btn-primary">Update Status</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Activity Log -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Recent Activity Log</h2>
+            <p>Recent updates made by recruiters, employers, and admins.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>User</th>
+                <th>Action</th>
+                <th>Target</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="activity-log-tbody">
+              <tr>
+                <td class="log-time">2026-11-03 09:30</td>
+                <td><strong>U-105</strong></td>
+                <td><span class="log-action">REVIEWED_APP</span></td>
+                <td><code>APP-202</code></td>
+                <td>Moved Mehedi Hasan to Under Review for JOB-102.</td>
+              </tr>
+              <tr>
+                <td class="log-time">2026-10-28 16:45</td>
+                <td><strong>U-103</strong></td>
+                <td><span class="log-action">SELECTED_CANDIDATE</span></td>
+                <td><code>APP-204</code></td>
+                <td>Marked Sadia Afrin as Selected for Junior Web Developer (JOB-101).</td>
+              </tr>
+              <tr>
+                <td class="log-time">2026-10-26 11:05</td>
+                <td><strong>ADM-01</strong></td>
+                <td><span class="log-action">BLOCKED_USER</span></td>
+                <td><code>U-106</code></td>
+                <td>Blocked account Rakibul Islam pending phone verification.</td>
+              </tr>
+              <tr>
+                <td class="log-time">2026-10-25 14:22</td>
+                <td><strong>U-103</strong></td>
+                <td><span class="log-action">SHORTLISTED_APP</span></td>
+                <td><code>APP-206</code></td>
+                <td>Shortlisted Tanvir Ahmed for Junior Web Developer (JOB-101).</td>
+              </tr>
+              <tr>
+                <td class="log-time">2026-10-24 09:10</td>
+                <td><strong>U-103</strong></td>
+                <td><span class="log-action">POSTED_JOB</span></td>
+                <td><code>JOB-101</code></td>
+                <td>Published Junior Web Developer listing for TechBD Solutions.</td>
+              </tr>
+              <tr>
+                <td class="log-time">2026-10-01 08:00</td>
+                <td><strong>ADM-01</strong></td>
+                <td><span class="log-action">ADMIN_LOGIN</span></td>
+                <td><code>System</code></td>
+                <td>Admin panel setup completed by Sajidul Haque.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 JobPortal. All rights reserved.</span>
+      <span>Admin Panel</span>
+    </div>
+  </footer>
+
+  <script src="validation.js"></script>
+</body>
+</html>
