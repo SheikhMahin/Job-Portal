@@ -1,54 +1,66 @@
-// Administrator module validation and live DOM updates (Sk. Mahin Rahman)
+// Administrator module validation and live DOM updates (Sk mahin)
 
+// Show a red error message below an input field
 function showError(inputEl, message) {
   if (!inputEl) {
     return;
   }
-  var group = inputEl.closest(".form-group") || inputEl.parentElement;
-  var oldErr = group.querySelector(".error-msg");
+
+  let group = inputEl.closest(".form-group");
+  if (!group) {
+    group = inputEl.parentElement;
+  }
+
+  const oldErr = group.querySelector(".error-msg");
   if (oldErr) {
     oldErr.remove();
   }
 
-  if (message) {
-    inputEl.classList.add("input-error");
-    var err = document.createElement("p");
-    err.className = "error-msg";
-    err.textContent = message;
-    group.appendChild(err);
-  } else {
-    inputEl.classList.remove("input-error");
-  }
+  inputEl.classList.add("input-error");
+
+  const err = document.createElement("p");
+  err.className = "error-msg";
+  err.textContent = message;
+  group.appendChild(err);
 }
 
+// Remove all error messages and red borders in a form
 function clearErrors(form) {
-  var errors = form.querySelectorAll(".error-msg");
-  for (var i = 0; i < errors.length; i++) {
+  const errors = form.querySelectorAll(".error-msg");
+  for (let i = 0; i < errors.length; i++) {
     errors[i].remove();
   }
-  var badInputs = form.querySelectorAll(".input-error");
-  for (var j = 0; j < badInputs.length; j++) {
+
+  const badInputs = form.querySelectorAll(".input-error");
+  for (let j = 0; j < badInputs.length; j++) {
     badInputs[j].classList.remove("input-error");
   }
 }
 
+// Simple email check (must have @ and . in the right order)
 function isValidEmail(email) {
-  var atPos = email.indexOf("@");
-  var dotPos = email.lastIndexOf(".");
-  return atPos > 0 && dotPos > atPos + 1 && dotPos < email.length - 1;
+  const atPos = email.indexOf("@");
+  const dotPos = email.lastIndexOf(".");
+
+  if (atPos > 0 && dotPos > atPos + 1 && dotPos < email.length - 1) {
+    return true;
+  }
+  return false;
 }
 
+// Password check: 8+ chars with upper, lower, digit, and symbol
 function isStrongPassword(password) {
   if (password.length < 8) {
     return false;
   }
-  var hasUpper = false;
-  var hasLower = false;
-  var hasDigit = false;
-  var hasSymbol = false;
 
-  for (var i = 0; i < password.length; i++) {
-    var ch = password.charAt(i);
+  let hasUpper = false;
+  let hasLower = false;
+  let hasDigit = false;
+  let hasSymbol = false;
+
+  for (let i = 0; i < password.length; i++) {
+    const ch = password.charAt(i);
     if (ch >= "A" && ch <= "Z") {
       hasUpper = true;
     } else if (ch >= "a" && ch <= "z") {
@@ -59,12 +71,17 @@ function isStrongPassword(password) {
       hasSymbol = true;
     }
   }
-  return hasUpper && hasLower && hasDigit && hasSymbol;
+
+  if (hasUpper && hasLower && hasDigit && hasSymbol) {
+    return true;
+  }
+  return false;
 }
 
+// Get the value of the selected radio button by name
 function getCheckedRadio(form, name) {
-  var radios = form.querySelectorAll('input[name="' + name + '"]');
-  for (var i = 0; i < radios.length; i++) {
+  const radios = form.querySelectorAll('input[name="' + name + '"]');
+  for (let i = 0; i < radios.length; i++) {
     if (radios[i].checked) {
       return radios[i].value;
     }
@@ -72,28 +89,66 @@ function getCheckedRadio(form, name) {
   return "";
 }
 
+// Choose badge color class based on status text
 function getStatusTagClass(status) {
   if (status === "Active" || status === "Selected") {
     return "tag-green";
-  }
-  if (status === "Shortlisted") {
+  } else if (status === "Shortlisted") {
     return "tag-blue";
-  }
-  if (status === "Pending" || status === "Under Review") {
+  } else if (status === "Pending" || status === "Under Review") {
     return "tag-yellow";
-  }
-  if (status === "Blocked" || status === "Rejected") {
+  } else if (status === "Blocked" || status === "Rejected" || status === "Deleted") {
     return "tag-red";
+  } else {
+    return "tag-gray";
   }
-  return "tag-gray";
 }
 
-function createActionButtons(card, toggleLabel, doneLabel) {
-  var actions = document.createElement("div");
+// Remove an option from a select dropdown when a row is deleted
+function removeSelectOption(selectId, value) {
+  const selectEl = document.getElementById(selectId);
+  if (!selectEl) {
+    return;
+  }
+
+  for (let i = 0; i < selectEl.options.length; i++) {
+    if (selectEl.options[i].value === value) {
+      selectEl.remove(i);
+      break;
+    }
+  }
+}
+
+// When user clicks Manage/Verify/Review/Update in a table row, pre-select that ID
+function setupRowSelectLinks(tbodyId, selectId, idCellIndex) {
+  const tbody = document.getElementById(tbodyId);
+  const selectEl = document.getElementById(selectId);
+  if (!tbody || !selectEl) {
+    return;
+  }
+
+  const links = tbody.querySelectorAll('a[href^="#"]');
+  for (let i = 0; i < links.length; i++) {
+    links[i].addEventListener("click", function () {
+      const row = this.closest("tr");
+      const idText = row.cells[idCellIndex].textContent.trim();
+      for (let j = 0; j < selectEl.options.length; j++) {
+        if (selectEl.options[j].value === idText) {
+          selectEl.value = idText;
+          break;
+        }
+      }
+    });
+  }
+}
+
+// Add optional toggle button and Delete button to a dynamic card
+function addActionButtons(card, toggleLabel, doneLabel) {
+  const actions = document.createElement("div");
   actions.className = "dom-item-actions";
 
   if (toggleLabel) {
-    var toggleBtn = document.createElement("button");
+    const toggleBtn = document.createElement("button");
     toggleBtn.type = "button";
     toggleBtn.className = "btn btn-light btn-sm";
     toggleBtn.textContent = toggleLabel;
@@ -109,7 +164,7 @@ function createActionButtons(card, toggleLabel, doneLabel) {
     actions.appendChild(toggleBtn);
   }
 
-  var deleteBtn = document.createElement("button");
+  const deleteBtn = document.createElement("button");
   deleteBtn.type = "button";
   deleteBtn.className = "btn btn-danger btn-sm";
   deleteBtn.textContent = "Delete";
@@ -124,22 +179,34 @@ function createActionButtons(card, toggleLabel, doneLabel) {
 // 1. Filter User Directory (manage_users.html)
 function handleFilterUsers(event) {
   event.preventDefault();
-  var searchText = document.getElementById("search-user").value.trim().toLowerCase();
-  var roleVal = document.getElementById("filter-role").value;
-  var statusVal = document.getElementById("filter-status").value;
-  var tbody = document.getElementById("users-tbody");
-  var msg = document.getElementById("user-filter-msg");
-  var rows = tbody.querySelectorAll("tr");
-  var visibleCount = 0;
 
-  for (var i = 0; i < rows.length; i++) {
-    var rowText = rows[i].textContent.toLowerCase();
-    var rowRole = rows[i].querySelector(".role").textContent.trim();
-    var rowStatus = rows[i].querySelector(".tag").textContent.trim();
+  const searchText = document.getElementById("search-user").value.trim().toLowerCase();
+  const roleVal = document.getElementById("filter-role").value;
+  const statusVal = document.getElementById("filter-status").value;
+  const tbody = document.getElementById("users-tbody");
+  const msg = document.getElementById("user-filter-msg");
+  const rows = tbody.querySelectorAll("tr");
+  let visibleCount = 0;
 
-    var matchesSearch = searchText === "" || rowText.indexOf(searchText) !== -1;
-    var matchesRole = roleVal === "all" || rowRole === roleVal;
-    var matchesStatus = statusVal === "all" || rowStatus === statusVal;
+  for (let i = 0; i < rows.length; i++) {
+    const rowText = rows[i].textContent.toLowerCase();
+    const rowRole = rows[i].querySelector(".role").textContent.trim();
+    const rowStatus = rows[i].querySelector(".tag").textContent.trim();
+
+    let matchesSearch = false;
+    if (searchText === "" || rowText.indexOf(searchText) !== -1) {
+      matchesSearch = true;
+    }
+
+    let matchesRole = false;
+    if (roleVal === "all" || rowRole === roleVal) {
+      matchesRole = true;
+    }
+
+    let matchesStatus = false;
+    if (statusVal === "all" || rowStatus === statusVal) {
+      matchesStatus = true;
+    }
 
     if (matchesSearch && matchesRole && matchesStatus) {
       rows[i].classList.remove("hidden-row");
@@ -148,35 +215,52 @@ function handleFilterUsers(event) {
       rows[i].classList.add("hidden-row");
     }
   }
+
   msg.textContent = "Showing " + visibleCount + " user(s).";
 }
 
 // 2. Update User Status (manage_users.html)
 function handleUpdateUserStatus(event) {
   event.preventDefault();
-  var form = document.getElementById("admin-user-status-form");
+
+  const form = document.getElementById("admin-user-status-form");
   clearErrors(form);
 
-  var userId = document.getElementById("user-select").value;
-  var action = getCheckedRadio(form, "action");
-  var notesEl = document.getElementById("user-notes");
-  var notes = notesEl.value.trim();
+  const userSelect = document.getElementById("user-select");
+  if (userSelect.options.length === 0) {
+    showError(userSelect, "No users available to update.");
+    return;
+  }
 
-  if (notes.length < 10) {
+  const userId = userSelect.value;
+  const action = getCheckedRadio(form, "action");
+  const notesEl = document.getElementById("user-notes");
+  const notes = notesEl.value.trim();
+
+  if (notes === "") {
+    showError(notesEl, "Notes cannot be empty.");
+    return;
+  } else if (notes.length < 10) {
     showError(notesEl, "Notes must be at least 10 characters.");
     return;
   }
 
-  var newStatus = action === "block" ? "Blocked" : action === "delete" ? "Deleted" : "Active";
-  var tbody = document.getElementById("users-tbody");
-  var rows = tbody.querySelectorAll("tr");
+  let newStatus = "Active";
+  if (action === "block") {
+    newStatus = "Blocked";
+  } else if (action === "delete") {
+    newStatus = "Deleted";
+  }
 
-  for (var i = 0; i < rows.length; i++) {
+  const tbody = document.getElementById("users-tbody");
+  const rows = tbody.querySelectorAll("tr");
+  for (let i = 0; i < rows.length; i++) {
     if (rows[i].cells[0].textContent.trim() === userId) {
       if (action === "delete") {
         rows[i].remove();
+        removeSelectOption("user-select", userId);
       } else {
-        var tag = rows[i].querySelector(".tag");
+        const tag = rows[i].querySelector(".tag");
         tag.textContent = newStatus;
         tag.className = "tag " + getStatusTagClass(newStatus);
       }
@@ -184,26 +268,29 @@ function handleUpdateUserStatus(event) {
     }
   }
 
-  var logBox = document.getElementById("user-status-log");
-  var card = document.createElement("div");
+  const logBox = document.getElementById("user-status-log");
+  const card = document.createElement("div");
   card.className = "dom-item";
 
-  var head = document.createElement("div");
+  const head = document.createElement("div");
   head.className = "dom-item-head";
-  var title = document.createElement("strong");
+
+  const title = document.createElement("strong");
   title.textContent = userId + " - " + newStatus;
-  var badge = document.createElement("span");
+
+  const badge = document.createElement("span");
   badge.className = "tag " + getStatusTagClass(newStatus);
   badge.textContent = newStatus;
+
   head.appendChild(title);
   head.appendChild(badge);
 
-  var noteP = document.createElement("p");
+  const noteP = document.createElement("p");
   noteP.textContent = "Admin Note: " + notes;
 
   card.appendChild(head);
   card.appendChild(noteP);
-  createActionButtons(card, "Mark Reviewed", "Reviewed");
+  addActionButtons(card, "Mark Reviewed", "Reviewed");
   logBox.appendChild(card);
 
   form.reset();
@@ -212,22 +299,34 @@ function handleUpdateUserStatus(event) {
 // 3. Filter Admin Jobs (manage_jobs.html)
 function handleFilterAdminJobs(event) {
   event.preventDefault();
-  var searchText = document.getElementById("search-job").value.trim().toLowerCase();
-  var catVal = document.getElementById("filter-category").value;
-  var statusVal = document.getElementById("filter-job-status").value;
-  var tbody = document.getElementById("admin-jobs-tbody");
-  var msg = document.getElementById("admin-job-filter-msg");
-  var rows = tbody.querySelectorAll("tr");
-  var visibleCount = 0;
 
-  for (var i = 0; i < rows.length; i++) {
-    var rowText = rows[i].textContent.toLowerCase();
-    var rowCategory = rows[i].cells[1].querySelector(".sub-text").textContent.trim();
-    var rowStatus = rows[i].querySelector(".tag").textContent.trim();
+  const searchText = document.getElementById("search-job").value.trim().toLowerCase();
+  const catVal = document.getElementById("filter-category").value;
+  const statusVal = document.getElementById("filter-job-status").value;
+  const tbody = document.getElementById("admin-jobs-tbody");
+  const msg = document.getElementById("admin-job-filter-msg");
+  const rows = tbody.querySelectorAll("tr");
+  let visibleCount = 0;
 
-    var matchesSearch = searchText === "" || rowText.indexOf(searchText) !== -1;
-    var matchesCat = catVal === "all" || rowCategory === catVal;
-    var matchesStatus = statusVal === "all" || rowStatus === statusVal;
+  for (let i = 0; i < rows.length; i++) {
+    const rowText = rows[i].textContent.toLowerCase();
+    const rowCategory = rows[i].cells[1].querySelector(".sub-text").textContent.trim();
+    const rowStatus = rows[i].querySelector(".tag").textContent.trim();
+
+    let matchesSearch = false;
+    if (searchText === "" || rowText.indexOf(searchText) !== -1) {
+      matchesSearch = true;
+    }
+
+    let matchesCat = false;
+    if (catVal === "all" || rowCategory === catVal) {
+      matchesCat = true;
+    }
+
+    let matchesStatus = false;
+    if (statusVal === "all" || rowStatus === statusVal) {
+      matchesStatus = true;
+    }
 
     if (matchesSearch && matchesCat && matchesStatus) {
       rows[i].classList.remove("hidden-row");
@@ -236,34 +335,50 @@ function handleFilterAdminJobs(event) {
       rows[i].classList.add("hidden-row");
     }
   }
+
   msg.textContent = "Showing " + visibleCount + " job post(s).";
 }
 
 // 4. Review Job Post (manage_jobs.html)
 function handleReviewJob(event) {
   event.preventDefault();
-  var form = document.getElementById("admin-job-review-form");
+
+  const form = document.getElementById("admin-job-review-form");
   clearErrors(form);
 
-  var jobId = document.getElementById("job-select").value;
-  var newStatus = getCheckedRadio(form, "status");
-  var notesEl = document.getElementById("job-notes");
-  var notes = notesEl.value.trim();
+  const jobSelect = document.getElementById("job-select");
+  if (jobSelect.options.length === 0) {
+    showError(jobSelect, "No jobs available to review.");
+    return;
+  }
 
-  if (notes.length < 10) {
+  const jobId = jobSelect.value;
+  const newStatus = getCheckedRadio(form, "status");
+  const notesEl = document.getElementById("job-notes");
+  const notes = notesEl.value.trim();
+
+  if (notes === "") {
+    showError(notesEl, "Review notes cannot be empty.");
+    return;
+  } else if (notes.length < 10) {
     showError(notesEl, "Review notes must be at least 10 characters.");
     return;
   }
 
-  var tbody = document.getElementById("admin-jobs-tbody");
-  var rows = tbody.querySelectorAll("tr");
+  let displayStatus = newStatus;
+  if (newStatus === "Delete") {
+    displayStatus = "Deleted";
+  }
 
-  for (var i = 0; i < rows.length; i++) {
+  const tbody = document.getElementById("admin-jobs-tbody");
+  const rows = tbody.querySelectorAll("tr");
+  for (let i = 0; i < rows.length; i++) {
     if (rows[i].cells[0].textContent.trim() === jobId) {
       if (newStatus === "Delete") {
         rows[i].remove();
+        removeSelectOption("job-select", jobId);
       } else {
-        var tag = rows[i].querySelector(".tag");
+        const tag = rows[i].querySelector(".tag");
         tag.textContent = newStatus;
         tag.className = "tag " + getStatusTagClass(newStatus);
       }
@@ -271,26 +386,29 @@ function handleReviewJob(event) {
     }
   }
 
-  var logBox = document.getElementById("job-review-log");
-  var card = document.createElement("div");
+  const logBox = document.getElementById("job-review-log");
+  const card = document.createElement("div");
   card.className = "dom-item";
 
-  var head = document.createElement("div");
+  const head = document.createElement("div");
   head.className = "dom-item-head";
-  var title = document.createElement("strong");
-  title.textContent = jobId + " - " + (newStatus === "Delete" ? "Deleted" : newStatus);
-  var badge = document.createElement("span");
-  badge.className = "tag " + getStatusTagClass(newStatus);
-  badge.textContent = newStatus;
+
+  const title = document.createElement("strong");
+  title.textContent = jobId + " - " + displayStatus;
+
+  const badge = document.createElement("span");
+  badge.className = "tag " + getStatusTagClass(displayStatus);
+  badge.textContent = displayStatus;
+
   head.appendChild(title);
   head.appendChild(badge);
 
-  var noteP = document.createElement("p");
+  const noteP = document.createElement("p");
   noteP.textContent = "Notes: " + notes;
 
   card.appendChild(head);
   card.appendChild(noteP);
-  createActionButtons(card, "Mark Reviewed", "Reviewed");
+  addActionButtons(card, "Mark Reviewed", "Reviewed");
   logBox.appendChild(card);
 
   form.reset();
@@ -299,19 +417,27 @@ function handleReviewJob(event) {
 // 5. Filter Applications (manage_applications.html)
 function handleFilterAdminApps(event) {
   event.preventDefault();
-  var searchText = document.getElementById("search-app").value.trim().toLowerCase();
-  var statusVal = document.getElementById("filter-app-status").value;
-  var tbody = document.getElementById("admin-apps-tbody");
-  var msg = document.getElementById("admin-app-filter-msg");
-  var rows = tbody.querySelectorAll("tr");
-  var visibleCount = 0;
 
-  for (var i = 0; i < rows.length; i++) {
-    var rowText = rows[i].textContent.toLowerCase();
-    var rowStatus = rows[i].querySelector(".tag").textContent.trim();
+  const searchText = document.getElementById("search-app").value.trim().toLowerCase();
+  const statusVal = document.getElementById("filter-app-status").value;
+  const tbody = document.getElementById("admin-apps-tbody");
+  const msg = document.getElementById("admin-app-filter-msg");
+  const rows = tbody.querySelectorAll("tr");
+  let visibleCount = 0;
 
-    var matchesSearch = searchText === "" || rowText.indexOf(searchText) !== -1;
-    var matchesStatus = statusVal === "all" || rowStatus === statusVal;
+  for (let i = 0; i < rows.length; i++) {
+    const rowText = rows[i].textContent.toLowerCase();
+    const rowStatus = rows[i].querySelector(".tag").textContent.trim();
+
+    let matchesSearch = false;
+    if (searchText === "" || rowText.indexOf(searchText) !== -1) {
+      matchesSearch = true;
+    }
+
+    let matchesStatus = false;
+    if (statusVal === "all" || rowStatus === statusVal) {
+      matchesStatus = true;
+    }
 
     if (matchesSearch && matchesStatus) {
       rows[i].classList.remove("hidden-row");
@@ -320,33 +446,45 @@ function handleFilterAdminApps(event) {
       rows[i].classList.add("hidden-row");
     }
   }
+
   msg.textContent = "Showing " + visibleCount + " application(s).";
 }
 
-// 6. Update Application Status & Insert Activity Log Row (manage_applications.html)
+// 6. Update Application Status & Add Activity Log Row (manage_applications.html)
 function handleUpdateAdminApp(event) {
   event.preventDefault();
-  var form = document.getElementById("admin-app-update-form");
+
+  const form = document.getElementById("admin-app-update-form");
   clearErrors(form);
 
-  var appId = document.getElementById("app-select").value;
-  var newStatus = document.getElementById("app-status").value;
-  var notesEl = document.getElementById("app-notes");
-  var notes = notesEl.value.trim();
+  const appSelect = document.getElementById("app-select");
+  if (appSelect.options.length === 0) {
+    showError(appSelect, "No applications available to update.");
+    return;
+  }
 
-  if (notes.length < 10) {
+  const appId = appSelect.value;
+  const newStatus = document.getElementById("app-status").value;
+  const notesEl = document.getElementById("app-notes");
+  const notes = notesEl.value.trim();
+
+  if (notes === "") {
+    showError(notesEl, "Notes cannot be empty.");
+    return;
+  } else if (notes.length < 10) {
     showError(notesEl, "Notes must be at least 10 characters.");
     return;
   }
 
-  var appsTbody = document.getElementById("admin-apps-tbody");
-  var appRows = appsTbody.querySelectorAll("tr");
-  for (var i = 0; i < appRows.length; i++) {
+  const appsTbody = document.getElementById("admin-apps-tbody");
+  const appRows = appsTbody.querySelectorAll("tr");
+  for (let i = 0; i < appRows.length; i++) {
     if (appRows[i].cells[0].textContent.trim() === appId) {
       if (newStatus === "Delete") {
         appRows[i].remove();
+        removeSelectOption("app-select", appId);
       } else {
-        var tag = appRows[i].querySelector(".tag");
+        const tag = appRows[i].querySelector(".tag");
         tag.textContent = newStatus;
         tag.className = "tag " + getStatusTagClass(newStatus);
       }
@@ -354,33 +492,42 @@ function handleUpdateAdminApp(event) {
     }
   }
 
-  // Add a live row to Recent Activity Log table
-  var logTbody = document.getElementById("activity-log-tbody");
-  var tr = document.createElement("tr");
+  // Create a new row at the top of the Recent Activity Log table
+  const logTbody = document.getElementById("activity-log-tbody");
+  const tr = document.createElement("tr");
 
-  var tdTime = document.createElement("td");
+  const tdTime = document.createElement("td");
   tdTime.className = "log-time";
   tdTime.textContent = "Just now";
 
-  var tdUser = document.createElement("td");
-  var userStrong = document.createElement("strong");
+  const tdUser = document.createElement("td");
+  const userStrong = document.createElement("strong");
   userStrong.textContent = "ADM-01";
   tdUser.appendChild(userStrong);
 
-  var tdAction = document.createElement("td");
-  var actionSpan = document.createElement("span");
+  const tdAction = document.createElement("td");
+  const actionSpan = document.createElement("span");
   actionSpan.className = "log-action";
-  actionSpan.textContent = newStatus === "Delete" ? "REMOVED_APP" : "UPDATED_APP";
+  if (newStatus === "Delete") {
+    actionSpan.textContent = "REMOVED_APP";
+  } else {
+    actionSpan.textContent = "UPDATED_APP";
+  }
   tdAction.appendChild(actionSpan);
 
-  var tdTarget = document.createElement("td");
-  var targetCode = document.createElement("code");
+  const tdTarget = document.createElement("td");
+  const targetCode = document.createElement("code");
   targetCode.textContent = appId;
   tdTarget.appendChild(targetCode);
 
-  var tdDetails = document.createElement("td");
-  tdDetails.textContent = "Status: " + newStatus + " — " + notes + " ";
-  var removeBtn = document.createElement("button");
+  const tdDetails = document.createElement("td");
+  if (newStatus === "Delete") {
+    tdDetails.textContent = "Removed application - " + notes + " ";
+  } else {
+    tdDetails.textContent = "Status: " + newStatus + " - " + notes + " ";
+  }
+
+  const removeBtn = document.createElement("button");
   removeBtn.type = "button";
   removeBtn.className = "btn btn-danger btn-sm";
   removeBtn.textContent = "Delete";
@@ -402,65 +549,71 @@ function handleUpdateAdminApp(event) {
 // 7. Create New User Account (account_settings.html)
 function handleCreateUser(event) {
   event.preventDefault();
-  var form = document.getElementById("admin-create-user-form");
+
+  const form = document.getElementById("admin-create-user-form");
   clearErrors(form);
 
-  var nameEl = document.getElementById("new-user-name");
-  var emailEl = document.getElementById("new-user-email");
-  var roleEl = document.getElementById("new-user-role");
-  var orgEl = document.getElementById("new-user-org");
-  var passEl = document.getElementById("new-user-password");
-  var confirmEl = document.getElementById("new-user-confirm");
+  const nameEl = document.getElementById("new-user-name");
+  const emailEl = document.getElementById("new-user-email");
+  const roleEl = document.getElementById("new-user-role");
+  const orgEl = document.getElementById("new-user-org");
+  const passEl = document.getElementById("new-user-password");
+  const confirmEl = document.getElementById("new-user-confirm");
 
-  var hasError = false;
+  let isValid = true;
+
   if (nameEl.value.trim().length < 3) {
     showError(nameEl, "Full name must be at least 3 characters.");
-    hasError = true;
+    isValid = false;
   }
   if (!isValidEmail(emailEl.value.trim())) {
     showError(emailEl, "Please enter a valid email address.");
-    hasError = true;
+    isValid = false;
   }
   if (roleEl.value === "") {
     showError(roleEl, "Please select a role.");
-    hasError = true;
+    isValid = false;
   }
   if (orgEl.value.trim().length < 2) {
     showError(orgEl, "City or company is required.");
-    hasError = true;
+    isValid = false;
   }
   if (!isStrongPassword(passEl.value)) {
     showError(passEl, "Password needs 8+ chars with upper, lower, digit, and symbol.");
-    hasError = true;
+    isValid = false;
   }
-  if (confirmEl.value !== passEl.value || confirmEl.value === "") {
+  if (confirmEl.value === "" || confirmEl.value !== passEl.value) {
     showError(confirmEl, "Passwords do not match.");
-    hasError = true;
+    isValid = false;
   }
-  if (hasError) {
+
+  if (!isValid) {
     return;
   }
 
-  var list = document.getElementById("created-users-list");
-  var card = document.createElement("div");
+  const list = document.getElementById("created-users-list");
+  const card = document.createElement("div");
   card.className = "dom-item";
 
-  var head = document.createElement("div");
+  const head = document.createElement("div");
   head.className = "dom-item-head";
-  var title = document.createElement("strong");
+
+  const title = document.createElement("strong");
   title.textContent = nameEl.value.trim() + " (" + roleEl.value + ")";
-  var badge = document.createElement("span");
+
+  const badge = document.createElement("span");
   badge.className = "tag tag-green";
   badge.textContent = "Created";
+
   head.appendChild(title);
   head.appendChild(badge);
 
-  var info = document.createElement("p");
+  const info = document.createElement("p");
   info.textContent = emailEl.value.trim() + " | City/Company: " + orgEl.value.trim();
 
   card.appendChild(head);
   card.appendChild(info);
-  createActionButtons(card, "Mark Verified", "Verified");
+  addActionButtons(card, "Mark Verified", "Verified");
   list.appendChild(card);
 
   form.reset();
@@ -469,47 +622,64 @@ function handleCreateUser(event) {
 // 8. Change Admin Password (account_settings.html)
 function handleAdminPassword(event) {
   event.preventDefault();
-  var form = document.getElementById("admin-password-form");
+
+  const form = document.getElementById("admin-password-form");
   clearErrors(form);
 
-  var currentEl = document.getElementById("admin-current-pass");
-  var newEl = document.getElementById("admin-new-pass");
-  var confirmEl = document.getElementById("admin-confirm-pass");
+  const currentEl = document.getElementById("admin-current-pass");
+  const newEl = document.getElementById("admin-new-pass");
+  const confirmEl = document.getElementById("admin-confirm-pass");
 
-  var hasError = false;
-  if (currentEl.value.length < 8) {
+  let isValid = true;
+
+  if (currentEl.value === "") {
+    showError(currentEl, "Current password is required.");
+    isValid = false;
+  } else if (currentEl.value.length < 8) {
     showError(currentEl, "Current password must be at least 8 characters.");
-    hasError = true;
+    isValid = false;
   }
+
   if (!isStrongPassword(newEl.value)) {
     showError(newEl, "New password needs 8+ chars with upper, lower, digit, and symbol.");
-    hasError = true;
+    isValid = false;
   } else if (newEl.value === currentEl.value) {
     showError(newEl, "New password must be different from current password.");
-    hasError = true;
+    isValid = false;
   }
-  if (confirmEl.value !== newEl.value || confirmEl.value === "") {
+
+  if (confirmEl.value === "" || confirmEl.value !== newEl.value) {
     showError(confirmEl, "Passwords do not match.");
-    hasError = true;
+    isValid = false;
   }
-  if (hasError) {
+
+  if (!isValid) {
     return;
   }
 
-  var logBox = document.getElementById("admin-password-log");
-  var card = document.createElement("div");
+  const logBox = document.getElementById("admin-password-log");
+  const card = document.createElement("div");
   card.className = "dom-item item-reviewed";
-  var text = document.createElement("p");
+
+  const text = document.createElement("p");
   text.textContent = "Password updated for administrator account ADM-01.";
   card.appendChild(text);
-  createActionButtons(card, "", "");
+  addActionButtons(card, "", "");
   logBox.appendChild(card);
 
   form.reset();
 }
 
+// Clear inline validation errors whenever a form is reset
+function setupResetClear(form) {
+  form.addEventListener("reset", function () {
+    clearErrors(form);
+  });
+}
+
+// Attach events when the page finishes loading
 document.addEventListener("DOMContentLoaded", function () {
-  var userFilterForm = document.getElementById("admin-user-filter-form");
+  const userFilterForm = document.getElementById("admin-user-filter-form");
   if (userFilterForm) {
     userFilterForm.addEventListener("submit", handleFilterUsers);
     userFilterForm.addEventListener("reset", function () {
@@ -519,12 +689,14 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  var userStatusForm = document.getElementById("admin-user-status-form");
+  const userStatusForm = document.getElementById("admin-user-status-form");
   if (userStatusForm) {
     userStatusForm.addEventListener("submit", handleUpdateUserStatus);
+    setupResetClear(userStatusForm);
+    setupRowSelectLinks("users-tbody", "user-select", 0);
   }
 
-  var jobFilterForm = document.getElementById("admin-job-filter-form");
+  const jobFilterForm = document.getElementById("admin-job-filter-form");
   if (jobFilterForm) {
     jobFilterForm.addEventListener("submit", handleFilterAdminJobs);
     jobFilterForm.addEventListener("reset", function () {
@@ -534,12 +706,14 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  var jobReviewForm = document.getElementById("admin-job-review-form");
+  const jobReviewForm = document.getElementById("admin-job-review-form");
   if (jobReviewForm) {
     jobReviewForm.addEventListener("submit", handleReviewJob);
+    setupResetClear(jobReviewForm);
+    setupRowSelectLinks("admin-jobs-tbody", "job-select", 0);
   }
 
-  var appFilterForm = document.getElementById("admin-app-filter-form");
+  const appFilterForm = document.getElementById("admin-app-filter-form");
   if (appFilterForm) {
     appFilterForm.addEventListener("submit", handleFilterAdminApps);
     appFilterForm.addEventListener("reset", function () {
@@ -549,18 +723,22 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  var appUpdateForm = document.getElementById("admin-app-update-form");
+  const appUpdateForm = document.getElementById("admin-app-update-form");
   if (appUpdateForm) {
     appUpdateForm.addEventListener("submit", handleUpdateAdminApp);
+    setupResetClear(appUpdateForm);
+    setupRowSelectLinks("admin-apps-tbody", "app-select", 0);
   }
 
-  var createUserForm = document.getElementById("admin-create-user-form");
+  const createUserForm = document.getElementById("admin-create-user-form");
   if (createUserForm) {
     createUserForm.addEventListener("submit", handleCreateUser);
+    setupResetClear(createUserForm);
   }
 
-  var adminPassForm = document.getElementById("admin-password-form");
+  const adminPassForm = document.getElementById("admin-password-form");
   if (adminPassForm) {
     adminPassForm.addEventListener("submit", handleAdminPassword);
+    setupResetClear(adminPassForm);
   }
 });
