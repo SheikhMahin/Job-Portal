@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="dashboard.css">
+    <title>Job Seeker Dashboard | Job Seeker — JobPortal</title>
+</head>
+<body class="dashboard-page">
+
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+    <header class="portal-header">
+
+        <div class="container portal-header-inner">
+
+            <a href="find_jobs.html" class="brand-logo">
+                Job<span class="brand-accent">Portal</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Primary">
+                <ul class="nav-list">
+                    <li><a href="find_jobs.html" class="nav-link">Find Jobs</a></li>
+                    <li><a href="job_details.html" class="nav-link">Job Details</a></li>
+                    <li><a href="dashboard.html" class="nav-link" aria-current="page">Job Seeker Dashboard</a></li>
+                    <li><a href="profile.html" class="nav-link">Candidate Profile</a></li>
+                </ul>
+            </nav>
+
+            <a href="profile.html" class="nav-user-pill">
+                <span class="nav-user-role">Tanvir Ahmed</span>
+                <span class="nav-user-code">Job Seeker (U-101)</span>
+            </a>
+
+        </div>
+
+    </header>
+
+    <main id="main-content" class="page-main">
+
+        <div class="container">
+
+            <div class="page-header-row">
+
+                <div>
+                    <h1 class="page-title">Welcome back, Tanvir Ahmed</h1>
+                    <p class="page-subtitle">
+                        Track your submitted job applications, saved listings, and job offers
+                        across Bangladesh.
+                    </p>
+                </div>
+
+            </div>
+
+            <section class="content-section card submitted-applications-section"
+                     aria-labelledby="submitted-apps-heading">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2 id="submitted-apps-heading" class="card-title">Submitted Applications</h2>
+                        <p class="card-subtitle">
+                            Check the status of your applications or respond to an offer.
+                        </p>
+                    </div>
+
+                    <div class="search-sort-box">
+
+                        <search>
+                            <form id="seeker-filter-form"
+                                  action="dashboard.html"
+                                  method="GET"
+                                  aria-labelledby="submitted-apps-heading"
+                                  class="search-sort-form header-actions">
+
+                                <label for="seeker-status-filter" class="visually-hidden">
+                                    Filter by Application Status
+                                </label>
+
+                                <select id="seeker-status-filter" name="status" class="select">
+                                    <option value="all">All Statuses</option>
+                                    <option value="Applied">Applied</option>
+                                    <option value="Under Review">Under Review</option>
+                                    <option value="Shortlisted">Shortlisted</option>
+                                    <option value="Selected">Selected</option>
+                                    <option value="Rejected">Rejected</option>
+                                </select>
+
+                                <button type="submit" class="btn btn-secondary btn-sm">Filter</button>
+
+                            </form>
+                        </search>
+
+                    </div>
+
+                </div>
+
+                <p id="seeker-filter-msg" class="filter-msg"></p>
+
+                <div tabindex="0"
+                     role="region"
+                     aria-labelledby="submitted-apps-caption"
+                     class="table-wrapper responsive-stack application-table">
+
+                    <table class="data-table">
+
+                        <caption id="submitted-apps-caption">
+                            Tanvir Ahmed — Submitted Job Applications (4 active records)
+                        </caption>
+
+                        <thead>
+                            <tr>
+                                <th scope="col">App ID</th>
+                                <th scope="col">Job Title</th>
+                                <th scope="col">Company</th>
+                                <th scope="col">Applied Date</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="seeker-apps-tbody">
+
+                            <tr>
+                                <th scope="row"><code>APP-206</code></th>
+                                <td data-label="Job Title">
+                                    <span class="cell-primary">Junior Web Developer</span>
+                                    <span class="cell-sub mono">JOB-101 &bull; Web Development</span>
+                                </td>
+                                <td data-label="Company">
+                                    <span class="cell-primary">TechBD Solutions</span>
+                                    <span class="cell-sub">Dhaka (Hybrid) &bull; Full-time</span>
+                                </td>
+                                <td data-label="Applied Date">Oct 24, 2026</td>
+                                <td data-label="Status">
+                                    <span class="badge badge-info"><span class="badge-dot" aria-hidden="true"></span>Shortlisted</span>
+                                </td>
+                                <td data-label="Action">
+                                    <a href="job_details.html?job=JOB-101">View Job</a> &bull;
+                                    <a href="#app-action">Manage</a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row"><code>APP-208</code></th>
+                                <td data-label="Job Title">
+                                    <span class="cell-primary">Backend Developer (PHP)</span>
+                                    <span class="cell-sub mono">JOB-106 &bull; Web Development</span>
+                                </td>
+                                <td data-label="Company">
+                                    <span class="cell-primary">Metro IT Park</span>
+                                    <span class="cell-sub">Dhaka (On-Site) &bull; Part-time</span>
+                                </td>
+                                <td data-label="Applied Date">Oct 20, 2026</td>
+                                <td data-label="Status">
+                                    <span class="badge badge-neutral"><span class="badge-dot" aria-hidden="true"></span>Applied</span>
+                                </td>
+                                <td data-label="Action">
+                                    <a href="job_details.html?job=JOB-106">View Job</a> &bull;
+                                    <a href="#app-action">Withdraw</a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row"><code>APP-209</code></th>
+                                <td data-label="Job Title">
+                                    <span class="cell-primary">UI/UX Design Intern</span>
+                                    <span class="cell-sub mono">JOB-103 &bull; Design</span>
+                                </td>
+                                <td data-label="Company">
+                                    <span class="cell-primary">PixelCraft Dhaka</span>
+                                    <span class="cell-sub">Dhaka (Hybrid) &bull; Internship</span>
+                                </td>
+                                <td data-label="Applied Date">Oct 12, 2026</td>
+                                <td data-label="Status">
+                                    <span class="badge badge-success"><span class="badge-dot" aria-hidden="true"></span>Selected</span>
+                                </td>
+                                <td data-label="Action">
+                                    <a href="job_details.html?job=JOB-103">View Job</a> &bull;
+                                    <a href="#app-action">Accept Offer</a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row"><code>APP-207</code></th>
+                                <td data-label="Job Title">
+                                    <span class="cell-primary">Data Analyst</span>
+                                    <span class="cell-sub mono">JOB-104 &bull; Data &amp; Analytics</span>
+                                </td>
+                                <td data-label="Company">
+                                    <span class="cell-primary">Bengal Data Works</span>
+                                    <span class="cell-sub">Dhaka (On-Site) &bull; Full-time</span>
+                                </td>
+                                <td data-label="Applied Date">Sep 28, 2026</td>
+                                <td data-label="Status">
+                                    <span class="badge badge-danger"><span class="badge-dot" aria-hidden="true"></span>Rejected</span>
+                                </td>
+                                <td data-label="Action">
+                                    <a href="job_details.html?job=JOB-104">View Job</a>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <section class="content-section card application-action-section"
+                     id="app-action"
+                     aria-labelledby="app-action-heading">
+
+                <div class="card-header">
+                    <div>
+                        <h2 id="app-action-heading" class="card-title">Accept Offer or Withdraw Application</h2>
+                        <p class="card-subtitle">
+                            Respond to a job offer or withdraw a pending application.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card-body">
+
+                    <form id="app-decision-form"
+                          action="dashboard.html"
+                          method="POST"
+                          onsubmit="return collect_action_data()"
+                          aria-labelledby="app-action-heading"
+                          class="application-action-form">
+
+                        <fieldset class="form-fieldset">
+
+                            <legend>Select Application &amp; Decision</legend>
+
+                            <div class="field">
+                                <label for="app-select">Select Application (Required)</label>
+                                <select id="app-select" name="application_id" class="select" required>
+                                    <option value="APP-209">APP-209 &mdash; UI/UX Design Intern (PixelCraft Dhaka) [Selected]</option>
+                                    <option value="APP-206">APP-206 &mdash; Junior Web Developer (TechBD Solutions) [Shortlisted]</option>
+                                    <option value="APP-208">APP-208 &mdash; Backend Developer (PHP) (Metro IT Park) [Applied]</option>
+                                </select>
+                                <span id="ActionAppError" class="hint"></span>
+                            </div>
+
+                            <fieldset class="action-fieldset">
+
+                                <legend>Select Action (Required)</legend>
+
+                                <div class="radio-cards-grid">
+
+                                    <label class="radio-card" for="act-accept">
+                                        <input type="radio"
+                                               id="act-accept"
+                                               name="decision"
+                                               value="accept"
+                                               checked
+                                               required>
+                                        <span>
+                                            <strong>Accept Job Offer</strong>
+                                            <span class="cell-sub">Confirm job offer acceptance</span>
+                                        </span>
+                                    </label>
+
+                                    <label class="radio-card" for="act-withdraw">
+                                        <input type="radio"
+                                               id="act-withdraw"
+                                               name="decision"
+                                               value="withdraw">
+                                        <span>
+                                            <strong>Withdraw Application</strong>
+                                            <span class="cell-sub">Withdraw pending application</span>
+                                        </span>
+                                    </label>
+
+                                </div>
+
+                            </fieldset>
+
+                            <div class="field note-field">
+                                <label for="decision-note">Message / Reason</label>
+                                <span id="decision-note-hint" class="hint-note">
+                                    Add a short message for the employer or reason for withdrawing (at least 10 characters).
+                                </span>
+                                <textarea
+                                    id="decision-note"
+                                    name="note"
+                                    class="textarea"
+                                    rows="3"
+                                    aria-describedby="decision-note-hint"
+                                    placeholder="Add a short message for the employer or reason for withdrawing..."
+                                ></textarea>
+                                <span id="ActionNoteError" class="hint"></span>
+                            </div>
+
+                        </fieldset>
+
+                        <div class="form-actions form-buttons">
+                            <button type="reset" class="btn btn-secondary">Reset</button>
+                            <button type="submit" class="btn btn-primary">Submit Decision</button>
+                        </div>
+
+                    </form>
+
+                    <div id="decision-history-list" class="dom-output-list"></div>
+
+                </div>
+
+            </section>
+
+            <section class="content-section card saved-jobs-section"
+                     aria-labelledby="saved-jobs-heading">
+
+                <div class="card-header">
+                    <h2 id="saved-jobs-heading" class="card-title">Saved Jobs</h2>
+                    <a href="find_jobs.html" class="btn btn-secondary btn-sm">Browse More</a>
+                </div>
+
+                <div tabindex="0"
+                     role="region"
+                     aria-labelledby="saved-jobs-caption"
+                     class="table-wrapper responsive-stack saved-jobs-table">
+
+                    <table class="data-table">
+
+                        <caption id="saved-jobs-caption">
+                            Saved Job Postings (3 bookmarked jobs)
+                        </caption>
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Job ID</th>
+                                <th scope="col">Job Title</th>
+                                <th scope="col">Company</th>
+                                <th scope="col">Salary</th>
+                                <th scope="col">Deadline</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <th scope="row"><code>JOB-102</code></th>
+                                <td data-label="Job Title">IT Support Officer (Full-time)</td>
+                                <td data-label="Company">Grameen Tech Services</td>
+                                <td data-label="Salary">BDT 30,000 - 40,000 / month</td>
+                                <td data-label="Deadline">Jan 10, 2027</td>
+                                <td data-label="Action">
+                                    <a href="job_details.html?job=JOB-102#apply-form" class="btn btn-primary btn-sm">
+                                        View &amp; Apply
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row"><code>JOB-108</code></th>
+                                <td data-label="Job Title">Cloud Support Engineer (Full-time)</td>
+                                <td data-label="Company">TechBD Solutions</td>
+                                <td data-label="Salary">BDT 45,000 - 60,000 / month</td>
+                                <td data-label="Deadline">Jan 25, 2027</td>
+                                <td data-label="Action">
+                                    <a href="job_details.html?job=JOB-108#apply-form" class="btn btn-primary btn-sm">
+                                        View &amp; Apply
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row"><code>JOB-106</code></th>
+                                <td data-label="Job Title">Backend Developer (PHP) (Part-time)</td>
+                                <td data-label="Company">Metro IT Park</td>
+                                <td data-label="Salary">BDT 20,000 - 25,000 / month</td>
+                                <td data-label="Deadline">Dec 15, 2026</td>
+                                <td data-label="Action">
+                                    <a href="job_details.html?job=JOB-106#apply-form" class="btn btn-primary btn-sm">
+                                        View &amp; Apply
+                                    </a>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer class="portal-footer">
+
+        <div class="container footer-inner">
+
+            <span>
+                <strong>JobPortal</strong> &mdash; Bangladesh Job Recruitment Portal
+                &bull; Candidate U-101
+            </span>
+
+            <div class="footer-links">
+                <a href="find_jobs.html">Find Jobs</a>
+                <a href="job_details.html">Job Details</a>
+                <a href="dashboard.html">Job Seeker Dashboard</a>
+                <a href="profile.html">Candidate Profile</a>
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
