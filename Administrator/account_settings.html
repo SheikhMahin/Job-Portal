@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Settings - JobPortal Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+      <a href="manage_users.html" class="logo">Job<span>Portal</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="manage_users.html">Manage Users</a></li>
+          <li><a href="manage_jobs.html">Manage Jobs</a></li>
+          <li><a href="manage_applications.html">Manage Applications</a></li>
+          <li><a href="account_settings.html" class="active">Account Settings</a></li>
+        </ul>
+      </nav>
+      <div class="admin-box">
+        <span class="admin-name">Sajidul Haque</span>
+        <span class="admin-id">ADM-01</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="page-title">
+        <h1>Account Settings</h1>
+        <p>Add new portal users or update your administrator login password.</p>
+      </div>
+
+      <!-- Create User Form -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Create New User Account</h2>
+            <p>Register a job seeker, employer, recruiter, or admin account directly.</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="admin-create-user-form" action="account_settings.html" method="POST" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="new-user-name">Full Name</label>
+                <input type="text" id="new-user-name" name="full_name" required minlength="3" placeholder="e.g. Tariqul Islam">
+              </div>
+
+              <div class="form-group">
+                <label for="new-user-email">Email Address</label>
+                <input type="email" id="new-user-email" name="email" required placeholder="e.g. tariqul@gmail.com">
+              </div>
+
+              <div class="form-group">
+                <label for="new-user-role">Role</label>
+                <select id="new-user-role" name="role" required>
+                  <option value="">-- Select Role --</option>
+                  <option value="Job Seeker">Job Seeker</option>
+                  <option value="Employer">Employer</option>
+                  <option value="Recruiter">Recruiter</option>
+                  <option value="Admin">Admin</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="new-user-org">City / Company</label>
+                <input type="text" id="new-user-org" name="affiliation" required minlength="2" placeholder="e.g. Dhaka or SoftBD Ltd.">
+              </div>
+
+              <div class="form-group">
+                <label for="new-user-password">Password</label>
+                <input type="password" id="new-user-password" name="password" required placeholder="Enter strong password">
+                <span class="password-hint">At least 8 characters with uppercase, lowercase, number, and symbol.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="new-user-confirm">Confirm Password</label>
+                <input type="password" id="new-user-confirm" name="confirm_password" required placeholder="Re-enter password">
+              </div>
+            </div>
+
+            <div class="form-buttons">
+              <button type="reset" class="btn btn-light">Reset</button>
+              <button type="submit" class="btn btn-primary">Create User</button>
+            </div>
+          </form>
+          <div id="created-users-list" class="dom-output-list"></div>
+        </div>
+      </section>
+
+      <!-- Change Admin Password Form -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Change Admin Password</h2>
+            <p>Update the password for administrator account <code>ADM-01</code>.</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="admin-password-form" action="account_settings.html" method="POST" novalidate>
+            <div class="form-group">
+              <label for="admin-current-pass">Current Password</label>
+              <input type="password" id="admin-current-pass" name="current_password" required placeholder="Enter current password">
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="admin-new-pass">New Password</label>
+                <input type="password" id="admin-new-pass" name="new_password" required placeholder="Enter new password">
+                <span class="password-hint">At least 8 characters with uppercase, lowercase, number, and symbol.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="admin-confirm-pass">Confirm New Password</label>
+                <input type="password" id="admin-confirm-pass" name="confirm_new_password" required placeholder="Confirm new password">
+              </div>
+            </div>
+
+            <div class="form-buttons">
+              <button type="reset" class="btn btn-light">Reset</button>
+              <button type="submit" class="btn btn-primary">Update Password</button>
+            </div>
+          </form>
+          <div id="admin-password-log" class="dom-output-list"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 JobPortal. All rights reserved.</span>
+      <span>Admin Panel</span>
+    </div>
+  </footer>
+
+  <script src="validation.js"></script>
+</body>
+</html>
