@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post a Job - JobPortal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+      <a href="dashboard.html" class="logo">Job<span>Portal</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="post_job.html" class="active">Post a Job</a></li>
+          <li><a href="manage_applicants.html">Manage Applicants</a></li>
+          <li><a href="company_account.html">Company Account</a></li>
+        </ul>
+      </nav>
+      <div class="user-box">
+        <span class="user-name">Mahmudul Hasan</span>
+        <span class="user-role">Employer (U-103)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="dashboard.html">Dashboard</a><span>/</span>Post a New Job
+      </div>
+
+      <div class="page-top">
+        <div>
+          <h1>Post a New Job</h1>
+          <p>Fill out the job details below to publish a new opening for TechBD Solutions.</p>
+        </div>
+      </div>
+
+      <form id="post-job-form" action="dashboard.html" method="POST" novalidate>
+        <!-- Job Form -->
+        <div>
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>1. Basic Job Information</h2>
+                <p>Enter job title, category, location, and salary details.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label for="job-title">Job Title</label>
+                <input type="text" id="job-title" name="title" required minlength="3" placeholder="e.g. Junior Web Developer">
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="job-category">Category</label>
+                  <select id="job-category" name="category" required>
+                    <option value="Web Development">Web Development</option>
+                    <option value="IT &amp; Network">IT &amp; Network</option>
+                    <option value="Design">Design</option>
+                    <option value="Data &amp; Analytics">Data &amp; Analytics</option>
+                    <option value="Software Testing">Software Testing</option>
+                    <option value="Database">Database</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="job-type">Job Type</label>
+                  <select id="job-type" name="job_type" required>
+                    <option value="Full-time" selected>Full-time</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Internship">Internship</option>
+                    <option value="Contract">Contract</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="job-location">Location</label>
+                  <input type="text" id="job-location" name="location" required minlength="2" placeholder="e.g. Dhaka (Hybrid)">
+                </div>
+
+                <div class="form-group">
+                  <label for="job-salary">Salary Range (BDT)</label>
+                  <input type="text" id="job-salary" name="salary" required minlength="3" placeholder="e.g. BDT 35,000 - 45,000 / month">
+                </div>
+
+                <div class="form-group">
+                  <label for="job-deadline">Application Deadline</label>
+                  <span class="field-hint">Select the last date for applicants to apply.</span>
+                  <input type="date" id="job-deadline" name="deadline" value="2026-12-30" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="job-recruiter">Assign Recruiter (Optional)</label>
+                  <select id="job-recruiter" name="recruiter_id">
+                    <option value="">None (Review directly)</option>
+                    <option value="U-105">Farhana Yasmin (U-105)</option>
+                    <option value="U-109">Ashraful Alam (U-109)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="work-mode">Work Mode</label>
+                  <select id="work-mode" name="work_mode">
+                    <option value="Hybrid" selected>Hybrid</option>
+                    <option value="On-Site">On-Site</option>
+                    <option value="Remote">Remote</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="exp-level">Experience Level</label>
+                  <input type="text" id="exp-level" name="experience" value="Entry Level (0-2 yrs)">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>2. Job Description &amp; Requirements</h2>
+                <p>Describe the daily work, responsibilities, and required skills.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label for="job-desc">Job Overview</label>
+                <textarea id="job-desc" name="description" rows="4" required minlength="20" placeholder="Write a brief overview of the role and team..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="job-resp">Responsibilities (one per line)</label>
+                <textarea id="job-resp" name="responsibilities" rows="4" required minlength="10" placeholder="Build and maintain web pages&#10;Write clean SQL queries and APIs"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="job-req">Requirements</label>
+                <textarea id="job-req" name="requirements" rows="4" required minlength="10" placeholder="B.Sc. in CSE or related field&#10;Good knowledge of PHP, MySQL, HTML, CSS, and JavaScript"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="job-pref">Preferred Skills (Optional)</label>
+                <textarea id="job-pref" name="preferred" rows="3" placeholder="Basic knowledge of Laravel, Git, or Linux"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>3. Publish Settings</h2>
+                <p>Confirm details and choose how to save this job post.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <label class="check-item">
+                <input type="checkbox" id="job-confirm" name="confirmed" value="1" checked required>
+                <span>I confirm that the salary range, job duties, and company details are accurate.</span>
+              </label>
+
+              <div class="radio-list">
+                <div class="radio-title">Publish Option</div>
+                <label class="radio-item"><input type="radio" name="status" value="Active" checked required> Publish Now (Active)</label>
+                <label class="radio-item"><input type="radio" name="status" value="Draft"> Save as Draft</label>
+              </div>
+
+              <div class="form-buttons">
+                <a href="dashboard.html" class="btn btn-light">Cancel</a>
+                <button type="reset" class="btn btn-light">Reset</button>
+                <button type="submit" class="btn btn-primary">Publish Job</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </form>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Recently Posted Jobs (Live Preview)</h2>
+            <p>Submitted job posts appear here immediately.</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="posted-jobs-list" class="dom-output-list"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 JobPortal. All rights reserved.</span>
+      <span>Employer Panel</span>
+    </div>
+  </footer>
+
+  <script src="validation.js"></script>
+</body>
+</html>
