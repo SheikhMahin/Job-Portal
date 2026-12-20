@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employer Dashboard - JobPortal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+      <a href="dashboard.html" class="logo">Job<span>Portal</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="dashboard.html" class="active">Dashboard</a></li>
+          <li><a href="post_job.html">Post a Job</a></li>
+          <li><a href="manage_applicants.html">Manage Applicants</a></li>
+          <li><a href="company_account.html">Company Account</a></li>
+        </ul>
+      </nav>
+      <div class="user-box">
+        <span class="user-name">Mahmudul Hasan</span>
+        <span class="user-role">Employer (U-103)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="page-top">
+        <div>
+          <h1>Welcome back, TechBD Solutions</h1>
+          <p>Manage your job posts, check applicant counts, and publish new openings.</p>
+        </div>
+        <a href="post_job.html" class="btn btn-primary">+ Post a New Job</a>
+      </div>
+
+      <!-- Job Listings -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Your Job Postings</h2>
+            <p>Search your company job posts or view applicants.</p>
+          </div>
+          <form id="employer-filter-form" action="dashboard.html" method="GET" class="filter-form" novalidate>
+            <div class="filter-field">
+              <label for="search-job">Search</label>
+              <input type="search" id="search-job" name="q" maxlength="100" placeholder="Title or Job ID">
+            </div>
+            <div class="filter-field">
+              <label for="sort-job">Sort By</label>
+              <select id="sort-job" name="sort">
+                <option value="recent">Newest First</option>
+                <option value="deadline">Deadline Soonest</option>
+                <option value="applicants">Most Applicants</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-light">Search</button>
+            <button type="reset" class="btn btn-light">Reset</button>
+          </form>
+        </div>
+
+        <p id="job-filter-msg" class="filter-msg"></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Job ID</th>
+                <th>Job Title</th>
+                <th>Category</th>
+                <th>Location</th>
+                <th>Type</th>
+                <th>Posted</th>
+                <th>Deadline</th>
+                <th>Applicants</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="employer-jobs-tbody">
+              <tr>
+                <td><code>JOB-101</code></td>
+                <td><span class="main-text">Junior Web Developer</span></td>
+                <td>Web Development</td>
+                <td>Dhaka (Hybrid)</td>
+                <td>Full-time</td>
+                <td>Nov 19, 2026</td>
+                <td>Dec 30, 2026</td>
+                <td><strong>6</strong></td>
+                <td><span class="tag tag-green">Active</span></td>
+                <td><a href="manage_applicants.html?job=JOB-101">View Applicants</a> | <a href="post_job.html?edit=JOB-101">Edit</a></td>
+              </tr>
+              <tr>
+                <td><code>JOB-108</code></td>
+                <td><span class="main-text">Cloud Support Engineer</span></td>
+                <td>IT &amp; Network</td>
+                <td>Dhaka (Hybrid)</td>
+                <td>Full-time</td>
+                <td>Nov 17, 2026</td>
+                <td>Jan 25, 2027</td>
+                <td><strong>3</strong></td>
+                <td><span class="tag tag-green">Active</span></td>
+                <td><a href="manage_applicants.html?job=JOB-108">View Applicants</a> | <a href="post_job.html?edit=JOB-108">Edit</a></td>
+              </tr>
+              <tr>
+                <td><code>JOB-107</code></td>
+                <td><span class="main-text">Database Assistant</span></td>
+                <td>Database</td>
+                <td>Dhaka (Remote)</td>
+                <td>Contract</td>
+                <td>Oct 12, 2026</td>
+                <td>Oct 30, 2026</td>
+                <td><strong>2</strong></td>
+                <td><span class="tag tag-gray">Expired</span></td>
+                <td><a href="manage_applicants.html?job=JOB-107">View Applicants</a> | <a href="post_job.html?edit=JOB-107">Edit</a></td>
+              </tr>
+              <tr>
+                <td><code>JOB-109</code></td>
+                <td><span class="main-text">DevOps Intern</span></td>
+                <td>IT &amp; Network</td>
+                <td>Dhaka (Hybrid)</td>
+                <td>Internship</td>
+                <td>Nov 20, 2026</td>
+                <td>Feb 28, 2027</td>
+                <td><strong>0</strong></td>
+                <td><span class="tag tag-yellow">Draft</span></td>
+                <td><a href="manage_applicants.html?job=JOB-109">View Applicants</a> | <a href="post_job.html?edit=JOB-109">Edit</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Job Status Form -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Update or Close Job Post</h2>
+            <p>Publish a draft post, archive a closed job, or remove an old listing.</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="job-status-form" action="dashboard.html" method="POST" novalidate>
+            <div class="form-group">
+              <label for="manage-job-id">Select Job Post</label>
+              <select id="manage-job-id" name="job_id" required>
+                <option value="JOB-101">JOB-101 - Junior Web Developer (Active)</option>
+                <option value="JOB-108">JOB-108 - Cloud Support Engineer (Active)</option>
+                <option value="JOB-107">JOB-107 - Database Assistant (Expired)</option>
+                <option value="JOB-109">JOB-109 - DevOps Intern (Draft)</option>
+              </select>
+            </div>
+
+            <div class="radio-list" id="job-action-list">
+              <div class="radio-title">Select Action</div>
+              <label class="radio-item"><input type="radio" name="action" value="publish" checked required> Publish / Re-open Job</label>
+              <label class="radio-item"><input type="radio" name="action" value="archive"> Close / Archive Job</label>
+              <label class="radio-item"><input type="radio" name="action" value="delete"> Delete Listing</label>
+            </div>
+
+            <div class="form-group">
+              <label for="change-reason">Note</label>
+              <textarea id="change-reason" name="reason" rows="3" placeholder="Write a short note about this status change..."></textarea>
+            </div>
+
+            <div class="form-buttons">
+              <button type="reset" class="btn btn-light">Reset</button>
+              <button type="submit" class="btn btn-primary">Apply Change</button>
+            </div>
+          </form>
+          <div id="job-status-log" class="dom-output-list"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 JobPortal. All rights reserved.</span>
+      <span>Employer Panel</span>
+    </div>
+  </footer>
+
+  <script src="validation.js"></script>
+</body>
+</html>
