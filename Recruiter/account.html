@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interviews &amp; Account - JobPortal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+      <a href="dashboard.html" class="logo">Job<span>Portal</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="review_applicants.html">Review Applicants</a></li>
+          <li><a href="candidate_evaluation.html">Candidate Evaluation</a></li>
+          <li><a href="account.html" class="active">Interviews &amp; Account</a></li>
+        </ul>
+      </nav>
+      <div class="user-box">
+        <span class="user-name">Farhana Yasmin</span>
+        <span class="user-role">Recruiter (U-105)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="dashboard.html">Dashboard</a><span>/</span>Interviews &amp; Account
+      </div>
+
+      <div class="page-top">
+        <div>
+          <h1>Interviews &amp; Account Settings</h1>
+          <p>Schedule candidate interviews, send messages to applicants, or update your recruiter password.</p>
+        </div>
+      </div>
+
+      <!-- Schedule Interview Form -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Schedule Candidate Interview</h2>
+            <p>Set an interview date, time, and location for shortlisted candidates.</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="schedule-interview-form" action="account.html" method="POST" novalidate>
+            <div class="form-group">
+              <label for="int-app">Select Candidate Application</label>
+              <select id="int-app" name="application_id" required>
+                <option value="APP-206">APP-206 - Tanvir Ahmed (Junior Web Developer)</option>
+                <option value="APP-201">APP-201 - Nusrat Jahan (Backend Developer)</option>
+                <option value="APP-210">APP-210 - Rafiqul Islam (Junior Web Developer)</option>
+                <option value="APP-211">APP-211 - Tasnim Tabassum (Junior Web Developer)</option>
+              </select>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="int-date">Interview Date</label>
+                <input type="date" id="int-date" name="interview_date" value="2026-12-05" required>
+              </div>
+
+              <div class="form-group">
+                <label for="int-time">Interview Time</label>
+                <input type="time" id="int-time" name="interview_time" value="11:00" required>
+              </div>
+            </div>
+
+            <div class="radio-list">
+              <div class="radio-title">Interview Mode</div>
+              <label class="radio-item"><input type="radio" name="mode" value="On-Site" checked required> On-Site (Dhaka Office)</label>
+              <label class="radio-item"><input type="radio" name="mode" value="Online"> Online (Video Call)</label>
+            </div>
+
+            <div class="form-group">
+              <label for="int-location">Office Address or Meeting Link</label>
+              <input type="text" id="int-location" name="location" required minlength="3" placeholder="e.g. Banani, Road 11, Dhaka or Google Meet link">
+            </div>
+
+            <div class="form-group">
+              <label for="int-instructions">Instructions for Candidate</label>
+              <textarea id="int-instructions" name="instructions" rows="3" required minlength="10">Please bring a printed copy of your CV and join 10 minutes early.</textarea>
+            </div>
+
+            <div class="form-buttons">
+              <button type="reset" class="btn btn-light">Reset</button>
+              <button type="submit" class="btn btn-primary">Schedule Interview</button>
+            </div>
+          </form>
+          <div id="scheduled-interviews-list" class="dom-output-list"></div>
+        </div>
+      </section>
+
+      <!-- Send Candidate Message Form -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Send Message to Candidate</h2>
+            <p>Send a quick follow-up or document request to an applicant.</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="candidate-message-form" action="account.html" method="POST" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="msg-email">Recipient Email</label>
+                <input type="email" id="msg-email" name="recipient_email" value="tanvir.ahmed@gmail.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="msg-subject">Subject</label>
+                <input type="text" id="msg-subject" name="subject" required minlength="3" placeholder="e.g. Technical Interview Invitation">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="msg-body">Message</label>
+              <textarea id="msg-body" name="message" rows="4" required minlength="10" placeholder="Write your message to the candidate..."></textarea>
+            </div>
+
+            <div class="form-buttons">
+              <button type="reset" class="btn btn-light">Reset</button>
+              <button type="submit" class="btn btn-primary">Send Message</button>
+            </div>
+          </form>
+          <div id="sent-messages-list" class="dom-output-list"></div>
+        </div>
+      </section>
+
+      <!-- Change Recruiter Password Form -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Change Recruiter Password</h2>
+            <p>Update the password for recruiter account <code>U-105</code>.</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="recruiter-password-form" action="account.html" method="POST" novalidate>
+            <div class="form-group">
+              <label for="rec-current-pass">Current Password</label>
+              <input type="password" id="rec-current-pass" name="current_password" required placeholder="Enter current password">
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="rec-new-pass">New Password</label>
+                <input type="password" id="rec-new-pass" name="new_password" required placeholder="Enter new password">
+                <span class="password-hint">At least 8 characters with uppercase, lowercase, number, and symbol.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="rec-confirm-pass">Confirm New Password</label>
+                <input type="password" id="rec-confirm-pass" name="confirm_password" required placeholder="Re-enter new password">
+              </div>
+            </div>
+
+            <div class="form-buttons">
+              <button type="reset" class="btn btn-light">Reset</button>
+              <button type="submit" class="btn btn-primary">Update Password</button>
+            </div>
+          </form>
+          <div id="rec-password-log" class="dom-output-list"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 JobPortal. All rights reserved.</span>
+      <span>Recruiter Panel</span>
+    </div>
+  </footer>
+
+  <script src="validation.js"></script>
+</body>
+</html>

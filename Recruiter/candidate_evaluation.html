@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidate Evaluation - JobPortal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+      <a href="dashboard.html" class="logo">Job<span>Portal</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="review_applicants.html">Review Applicants</a></li>
+          <li><a href="candidate_evaluation.html" class="active">Candidate Evaluation</a></li>
+          <li><a href="account.html">Interviews &amp; Account</a></li>
+        </ul>
+      </nav>
+      <div class="user-box">
+        <span class="user-name">Farhana Yasmin</span>
+        <span class="user-role">Recruiter (U-105)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="dashboard.html">Dashboard</a><span>/</span><a href="review_applicants.html">Review Applicants</a><span>/</span>Candidate Evaluation (APP-206)
+      </div>
+
+      <div class="page-top">
+        <div>
+          <h1>Candidate Evaluation</h1>
+          <p>Check candidate profile, CV details, and record your screening decision.</p>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <!-- Candidate Profile -->
+        <section class="card">
+          <div class="card-body">
+            <h2>Candidate Profile &amp; Application</h2>
+            <p class="sub-text">Applicant details from submitted application <code>APP-206</code>.</p>
+
+            <div class="info-grid">
+              <div class="info-card">
+                <span class="info-label">Candidate Name</span>
+                <strong>Tanvir Ahmed</strong> (<code>U-101</code>)
+              </div>
+              <div class="info-card">
+                <span class="info-label">Email</span>
+                tanvir.ahmed@gmail.com
+              </div>
+              <div class="info-card">
+                <span class="info-label">Phone</span>
+                +880 1712-345678
+              </div>
+              <div class="info-card">
+                <span class="info-label">CGPA</span>
+                <strong>3.75 / 4.00</strong>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <h3>Education</h3>
+              <p>Dhaka University - B.Sc. in Computer Science (2025)</p>
+            </div>
+
+            <div class="info-card">
+              <h3>Applied Job &amp; CV</h3>
+              <p>Junior Web Developer (<code>JOB-101</code> - TechBD Solutions)</p>
+              <p class="sub-text">CV File: <code>Tanvir_Ahmed_CV.pdf</code> (420 KB)</p>
+            </div>
+
+            <div class="info-card">
+              <h3>Technical Skills</h3>
+              <div class="skill-list">
+                <span class="skill-tag">PHP</span>
+                <span class="skill-tag">MySQL</span>
+                <span class="skill-tag">React</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">HTML/CSS</span>
+                <span class="skill-tag">Git</span>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <h3>Applicant Cover Note</h3>
+              <p>Excited to apply my PHP, MySQL, and front-end web development skills at TechBD Solutions.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Evaluation Form -->
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>Screening Decision</h2>
+              <p>Score the candidate and update application status.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <form id="candidate-eval-form" action="review_applicants.html" method="POST" novalidate>
+              <div class="form-group">
+                <label for="eval-app">Select Application</label>
+                <select id="eval-app" name="application_id" required>
+                  <option value="APP-206" selected>APP-206 - Tanvir Ahmed (JOB-101: Junior Web Developer)</option>
+                  <option value="APP-203">APP-203 - Nusrat Jahan (JOB-101: Junior Web Developer)</option>
+                  <option value="APP-211">APP-211 - Tasnim Tabassum (JOB-101: Junior Web Developer)</option>
+                  <option value="APP-210">APP-210 - Rafiqul Islam (JOB-101: Junior Web Developer)</option>
+                  <option value="APP-208">APP-208 - Tanvir Ahmed (JOB-106: Backend Developer)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="eval-score">Technical Score (1-10)</label>
+                <span class="field-hint">Rate how well the candidate matches the job requirements.</span>
+                <input type="number" id="eval-score" name="score" min="1" max="10" value="9" required>
+              </div>
+
+              <div class="form-group">
+                <label for="interview-date">Suggested Interview Date</label>
+                <input type="date" id="interview-date" name="interview_date" value="2026-12-02" required>
+              </div>
+
+              <label class="check-item">
+                <input type="checkbox" id="eval-verified" name="verified" value="1" checked required>
+                <span>Confirmed candidate education and CV details.</span>
+              </label>
+
+              <div class="radio-list">
+                <div class="radio-title">Recommendation Status</div>
+                <label class="radio-item"><input type="radio" name="status" value="Under Review"> Under Review (Needs more review)</label>
+                <label class="radio-item"><input type="radio" name="status" value="Shortlisted" checked required> Shortlisted (Send to employer)</label>
+                <label class="radio-item"><input type="radio" name="status" value="Selected"> Selected (Approve offer)</label>
+                <label class="radio-item"><input type="radio" name="status" value="Rejected"> Rejected (Not a match)</label>
+              </div>
+
+              <div class="form-group">
+                <label for="eval-notes">Screening Notes</label>
+                <textarea id="eval-notes" name="notes" rows="4" required minlength="15">Good PHP and MySQL knowledge with strong project work. Recommended for technical interview.</textarea>
+              </div>
+
+              <div class="form-buttons">
+                <a href="review_applicants.html" class="btn btn-light">Back to List</a>
+                <button type="reset" class="btn btn-light">Reset</button>
+                <button type="submit" class="btn btn-primary">Save Evaluation</button>
+              </div>
+            </form>
+            <div id="evaluation-results-list" class="dom-output-list"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 JobPortal. All rights reserved.</span>
+      <span>Recruiter Panel</span>
+    </div>
+  </footer>
+
+  <script src="validation.js"></script>
+</body>
+</html>
