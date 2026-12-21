@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Account - JobPortal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+      <a href="dashboard.html" class="logo">Job<span>Portal</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="post_job.html">Post a Job</a></li>
+          <li><a href="manage_applicants.html">Manage Applicants</a></li>
+          <li><a href="company_account.html" class="active">Company Account</a></li>
+        </ul>
+      </nav>
+      <div class="user-box">
+        <span id="header-user-name" class="user-name">Mahmudul Hasan</span>
+        <span class="user-role">Employer (U-103)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="dashboard.html">Dashboard</a><span>/</span>Company Account
+      </div>
+
+      <div class="page-top">
+        <div>
+          <h1>Company Account Settings</h1>
+          <p>Update TechBD Solutions company details or change your employer login password.</p>
+        </div>
+      </div>
+
+      <!-- Company Profile Form -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Company Profile Details</h2>
+            <p>Keep your contact information and trade license number accurate for verification.</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="company-profile-form" action="company_account.html" method="POST" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="emp-company">Company Name</label>
+                <input type="text" id="emp-company" name="company_name" value="TechBD Solutions" required minlength="2">
+              </div>
+
+              <div class="form-group">
+                <label for="emp-contact">Contact Person</label>
+                <input type="text" id="emp-contact" name="contact_person" value="Mahmudul Hasan" required minlength="2">
+              </div>
+
+              <div class="form-group">
+                <label for="emp-email">Business Email</label>
+                <input type="email" id="emp-email" name="email" value="mahmud@techbd.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="emp-phone">Phone Number</label>
+                <input type="tel" id="emp-phone" name="phone" value="+880 1711-223344" required>
+              </div>
+
+              <div class="form-group">
+                <label for="emp-city">City</label>
+                <input type="text" id="emp-city" name="city" value="Dhaka" required minlength="2">
+              </div>
+
+              <div class="form-group">
+                <label for="emp-license">Trade License Number</label>
+                <input type="text" id="emp-license" name="trade_license" value="TRAD/DSCC/045812" required minlength="5">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="emp-website">Company Website</label>
+              <input type="url" id="emp-website" name="website" value="https://techbd.com" placeholder="https://example.com">
+            </div>
+
+            <div class="form-buttons">
+              <button type="reset" class="btn btn-light">Reset</button>
+              <button type="submit" class="btn btn-primary">Save Company Info</button>
+            </div>
+          </form>
+          <div id="company-summary-output" class="dom-output-list"></div>
+        </div>
+      </section>
+
+      <!-- Change Employer Password Form -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Change Employer Password</h2>
+            <p>Update the password for employer account <code>U-103</code>.</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="employer-password-form" action="company_account.html" method="POST" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="emp-pass-email">Account Email</label>
+                <input type="email" id="emp-pass-email" name="email" value="mahmud@techbd.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="emp-current-pass">Current Password</label>
+                <input type="password" id="emp-current-pass" name="current_password" required placeholder="Enter current password">
+              </div>
+
+              <div class="form-group">
+                <label for="emp-new-pass">New Password</label>
+                <input type="password" id="emp-new-pass" name="new_password" required placeholder="Enter new password">
+                <span class="password-hint">At least 8 characters with uppercase, lowercase, number, and symbol.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="emp-confirm-pass">Confirm New Password</label>
+                <input type="password" id="emp-confirm-pass" name="confirm_password" required placeholder="Re-enter new password">
+              </div>
+            </div>
+
+            <div class="form-buttons">
+              <button type="reset" class="btn btn-light">Reset</button>
+              <button type="submit" class="btn btn-primary">Update Password</button>
+            </div>
+          </form>
+          <div id="emp-password-log" class="dom-output-list"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 JobPortal. All rights reserved.</span>
+      <span>Employer Panel</span>
+    </div>
+  </footer>
+
+  <script src="validation.js"></script>
+</body>
+</html>

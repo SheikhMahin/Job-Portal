@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recruiter Dashboard - JobPortal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+      <a href="dashboard.html" class="logo">Job<span>Portal</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="dashboard.html" class="active">Dashboard</a></li>
+          <li><a href="review_applicants.html">Review Applicants</a></li>
+          <li><a href="candidate_evaluation.html">Candidate Evaluation</a></li>
+          <li><a href="account.html">Interviews &amp; Account</a></li>
+        </ul>
+      </nav>
+      <div class="user-box">
+        <span class="user-name">Farhana Yasmin</span>
+        <span class="user-role">Recruiter (U-105)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="page-top">
+        <div>
+          <h1>Welcome back, Farhana Yasmin</h1>
+          <p>Review applicants for assigned jobs, check CVs, and shortlist candidates for employers.</p>
+        </div>
+        <a href="review_applicants.html" class="btn btn-primary">Review All Applicants</a>
+      </div>
+
+      <!-- Assigned Jobs -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Assigned Job Vacancies</h2>
+            <p>Jobs assigned to CareerHub BD for screening and shortlisting.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Job ID</th>
+                <th>Job Title &amp; Category</th>
+                <th>Company</th>
+                <th>Location &amp; Type</th>
+                <th>Deadline</th>
+                <th>Applicants</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>JOB-101</code></td>
+                <td><span class="main-text">Junior Web Developer</span><span class="sub-text">Web Development</span></td>
+                <td>TechBD Solutions</td>
+                <td>Dhaka (Hybrid), Full-time</td>
+                <td>Dec 30, 2026</td>
+                <td><strong>6</strong> applicants (2 new, 2 shortlisted)</td>
+                <td><span class="tag tag-green">Active</span></td>
+                <td><a href="review_applicants.html?job=JOB-101" class="btn btn-primary btn-sm">Review (6)</a></td>
+              </tr>
+              <tr>
+                <td><code>JOB-106</code></td>
+                <td><span class="main-text">Backend Developer (PHP)</span><span class="sub-text">Web Development</span></td>
+                <td>Metro IT Park</td>
+                <td>Dhaka (On-Site), Part-time</td>
+                <td>Dec 15, 2026</td>
+                <td><strong>2</strong> applicants (1 awaiting review)</td>
+                <td><span class="tag tag-yellow">Pending</span></td>
+                <td><a href="review_applicants.html?job=JOB-106" class="btn btn-primary btn-sm">Review (2)</a></td>
+              </tr>
+              <tr>
+                <td><code>JOB-103</code></td>
+                <td><span class="main-text">UI/UX Design Intern</span><span class="sub-text">Design</span></td>
+                <td>PixelCraft Dhaka</td>
+                <td>Dhaka (Hybrid), Internship</td>
+                <td>Jan 20, 2027</td>
+                <td><strong>1</strong> applicant (1 selected)</td>
+                <td><span class="tag tag-green">Active</span></td>
+                <td><a href="review_applicants.html?job=JOB-103" class="btn btn-primary btn-sm">Review (1)</a></td>
+              </tr>
+              <tr>
+                <td><code>JOB-102</code></td>
+                <td><span class="main-text">IT Support Officer</span><span class="sub-text">IT &amp; Network</span></td>
+                <td>Grameen Tech Services</td>
+                <td>Remote, Full-time</td>
+                <td>Jan 10, 2027</td>
+                <td><strong>1</strong> applicant (1 under review)</td>
+                <td><span class="tag tag-green">Active</span></td>
+                <td><a href="review_applicants.html?job=JOB-102" class="btn btn-primary btn-sm">Review (1)</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Candidate Screening Queue -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Candidate Screening Queue</h2>
+            <p>Latest applications waiting for recruiter screening.</p>
+          </div>
+          <form id="queue-filter-form" action="dashboard.html" method="GET" class="filter-form" novalidate>
+            <div class="filter-field">
+              <label for="queue-status">Status</label>
+              <select id="queue-status" name="status">
+                <option value="all">All Statuses</option>
+                <option value="Applied">Applied</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Shortlisted">Shortlisted</option>
+                <option value="Selected">Selected</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="queue-search">Search</label>
+              <input type="search" id="queue-search" name="q" maxlength="100" placeholder="Name or Job ID">
+            </div>
+            <button type="submit" class="btn btn-light">Filter</button>
+            <button type="reset" class="btn btn-light">Reset</button>
+          </form>
+        </div>
+
+        <p id="queue-filter-msg" class="filter-msg"></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>App ID</th>
+                <th>Candidate</th>
+                <th>Job Title</th>
+                <th>University &amp; CGPA</th>
+                <th>Applied</th>
+                <th>CV File</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="screening-queue-tbody">
+              <tr>
+                <td><code>APP-208</code></td>
+                <td><span class="main-text">Tanvir Ahmed</span><span class="sub-text">tanvir.ahmed@gmail.com</span></td>
+                <td><span class="main-text">Backend Developer (PHP)</span><span class="sub-text">JOB-106</span></td>
+                <td>Dhaka University (CGPA 3.75)</td>
+                <td>Oct 20, 2026</td>
+                <td>Tanvir_Ahmed_CV.pdf</td>
+                <td><span class="tag tag-gray">Applied</span></td>
+                <td><a href="candidate_evaluation.html?app=APP-208">Evaluate</a></td>
+              </tr>
+              <tr>
+                <td><code>APP-203</code></td>
+                <td><span class="main-text">Nusrat Jahan</span><span class="sub-text">nusrat.jahan@gmail.com</span></td>
+                <td><span class="main-text">Junior Web Developer</span><span class="sub-text">JOB-101</span></td>
+                <td>CUET (CGPA 3.82)</td>
+                <td>Oct 30, 2026</td>
+                <td>Nusrat_Jahan_CV.pdf</td>
+                <td><span class="tag tag-gray">Applied</span></td>
+                <td><a href="candidate_evaluation.html?app=APP-203">Evaluate</a></td>
+              </tr>
+              <tr>
+                <td><code>APP-211</code></td>
+                <td><span class="main-text">Tasnim Tabassum</span><span class="sub-text">tasnim.t@gmail.com</span></td>
+                <td><span class="main-text">Junior Web Developer</span><span class="sub-text">JOB-101</span></td>
+                <td>Jahangirnagar Univ. (CGPA 3.60)</td>
+                <td>Oct 28, 2026</td>
+                <td>Tasnim_Tabassum_CV.pdf</td>
+                <td><span class="tag tag-yellow">Under Review</span></td>
+                <td><a href="candidate_evaluation.html?app=APP-211">Evaluate</a></td>
+              </tr>
+              <tr>
+                <td><code>APP-206</code></td>
+                <td><span class="main-text">Tanvir Ahmed</span><span class="sub-text">tanvir.ahmed@gmail.com</span></td>
+                <td><span class="main-text">Junior Web Developer</span><span class="sub-text">JOB-101</span></td>
+                <td>Dhaka University (CGPA 3.75)</td>
+                <td>Oct 24, 2026</td>
+                <td>Tanvir_Ahmed_CV.pdf</td>
+                <td><span class="tag tag-blue">Shortlisted</span></td>
+                <td><a href="candidate_evaluation.html?app=APP-206">Evaluate</a></td>
+              </tr>
+              <tr>
+                <td><code>APP-201</code></td>
+                <td><span class="main-text">Nusrat Jahan</span><span class="sub-text">nusrat.jahan@gmail.com</span></td>
+                <td><span class="main-text">Backend Developer (PHP)</span><span class="sub-text">JOB-106</span></td>
+                <td>CUET (CGPA 3.82)</td>
+                <td>Nov 20, 2026</td>
+                <td>Nusrat_Jahan_CV.pdf</td>
+                <td><span class="tag tag-blue">Shortlisted</span></td>
+                <td><a href="candidate_evaluation.html?app=APP-201">Evaluate</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 JobPortal. All rights reserved.</span>
+      <span>Recruiter Panel</span>
+    </div>
+  </footer>
+
+  <script src="validation.js"></script>
+</body>
+</html>

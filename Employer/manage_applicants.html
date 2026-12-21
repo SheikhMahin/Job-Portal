@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Applicants - JobPortal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+      <a href="dashboard.html" class="logo">Job<span>Portal</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="post_job.html">Post a Job</a></li>
+          <li><a href="manage_applicants.html" class="active">Manage Applicants</a></li>
+          <li><a href="company_account.html">Company Account</a></li>
+        </ul>
+      </nav>
+      <div class="user-box">
+        <span class="user-name">Mahmudul Hasan</span>
+        <span class="user-role">Employer (U-103)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="dashboard.html">Dashboard</a><span>/</span>Junior Web Developer (JOB-101)<span>/</span>Applicants
+      </div>
+
+      <!-- Job Summary -->
+      <section class="card">
+        <div class="card-body">
+          <h1>Applicants for Junior Web Developer (JOB-101)</h1>
+          <p class="sub-text">TechBD Solutions | Dhaka (Hybrid) | Full-time | Posted: Nov 19, 2026 | Deadline: Dec 30, 2026</p>
+        </div>
+      </section>
+
+      <!-- Applicant List -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Applicant List</h2>
+            <p>Search applicants or update multiple candidates at once.</p>
+          </div>
+          <form id="applicant-filter-form" action="manage_applicants.html" method="GET" class="filter-form" novalidate>
+            <input type="hidden" name="job" value="JOB-101">
+            <div class="filter-field">
+              <label for="search-cand">Search</label>
+              <input type="search" id="search-cand" name="q" maxlength="100" placeholder="Name, email, or skill">
+            </div>
+            <div class="filter-field">
+              <label for="sort-cand">Sort By</label>
+              <select id="sort-cand" name="sort">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="name">Name (A-Z)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-light">Filter</button>
+            <button type="reset" class="btn btn-light">Reset</button>
+          </form>
+        </div>
+
+        <p id="applicant-filter-msg" class="filter-msg"></p>
+
+        <form id="bulk-applicant-form" action="manage_applicants.html" method="POST" novalidate>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Select</th>
+                  <th>App ID</th>
+                  <th>Candidate &amp; Contact</th>
+                  <th>Education</th>
+                  <th>Skills</th>
+                  <th>Applied</th>
+                  <th>CV File</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="employer-applicants-tbody">
+                <tr>
+                  <td><input type="checkbox" name="app_ids[]" value="APP-206"></td>
+                  <td><code>APP-206</code></td>
+                  <td><span class="main-text">Tanvir Ahmed</span><span class="sub-text">tanvir.ahmed@gmail.com | +880 1712-345678</span></td>
+                  <td><span class="main-text">B.Sc. in Computer Science</span><span class="sub-text">Dhaka University | CGPA 3.75</span></td>
+                  <td><div class="skill-list"><span class="skill-tag">PHP</span><span class="skill-tag">MySQL</span><span class="skill-tag">React</span><span class="skill-tag">JavaScript</span></div></td>
+                  <td>Oct 24, 2026</td>
+                  <td>Tanvir_Ahmed_CV.pdf</td>
+                  <td><span class="tag tag-blue">Shortlisted</span></td>
+                  <td><a href="#eval-form">Evaluate</a></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" name="app_ids[]" value="APP-204"></td>
+                  <td><code>APP-204</code></td>
+                  <td><span class="main-text">Sadia Afrin</span><span class="sub-text">sadia.afrin@gmail.com | +880 1911-445566</span></td>
+                  <td><span class="main-text">B.Sc. in Software Engineering</span><span class="sub-text">NSU | CGPA 3.88</span></td>
+                  <td><div class="skill-list"><span class="skill-tag">PHP</span><span class="skill-tag">Laravel</span><span class="skill-tag">React</span><span class="skill-tag">Docker</span></div></td>
+                  <td>Oct 26, 2026</td>
+                  <td>Sadia_Afrin_CV.pdf</td>
+                  <td><span class="tag tag-green">Selected</span></td>
+                  <td><a href="#eval-form">Evaluate</a></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" name="app_ids[]" value="APP-210"></td>
+                  <td><code>APP-210</code></td>
+                  <td><span class="main-text">Rafiqul Islam</span><span class="sub-text">rafiq.islam@gmail.com | +880 1755-667788</span></td>
+                  <td><span class="main-text">B.Sc. in EEE</span><span class="sub-text">BUET | CGPA 3.72</span></td>
+                  <td><div class="skill-list"><span class="skill-tag">Node.js</span><span class="skill-tag">Python</span><span class="skill-tag">MySQL</span><span class="skill-tag">Linux</span></div></td>
+                  <td>Oct 27, 2026</td>
+                  <td>Rafiqul_Islam_CV.pdf</td>
+                  <td><span class="tag tag-blue">Shortlisted</span></td>
+                  <td><a href="#eval-form">Evaluate</a></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" name="app_ids[]" value="APP-211"></td>
+                  <td><code>APP-211</code></td>
+                  <td><span class="main-text">Tasnim Tabassum</span><span class="sub-text">tasnim.t@gmail.com | +880 1844-112233</span></td>
+                  <td><span class="main-text">B.Sc. in IT</span><span class="sub-text">Jahangirnagar Univ. | CGPA 3.60</span></td>
+                  <td><div class="skill-list"><span class="skill-tag">HTML/CSS</span><span class="skill-tag">React</span><span class="skill-tag">PHP</span><span class="skill-tag">Git</span></div></td>
+                  <td>Oct 28, 2026</td>
+                  <td>Tasnim_Tabassum_CV.pdf</td>
+                  <td><span class="tag tag-yellow">Under Review</span></td>
+                  <td><a href="#eval-form">Evaluate</a></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" name="app_ids[]" value="APP-212"></td>
+                  <td><code>APP-212</code></td>
+                  <td><span class="main-text">Imran Hossain</span><span class="sub-text">imran.hossain@gmail.com | +880 1722-889900</span></td>
+                  <td><span class="main-text">B.Sc. in CSE</span><span class="sub-text">East West Univ. | CGPA 3.42</span></td>
+                  <td><div class="skill-list"><span class="skill-tag">Python</span><span class="skill-tag">SQL</span><span class="skill-tag">Git</span><span class="skill-tag">MySQL</span></div></td>
+                  <td>Oct 29, 2026</td>
+                  <td>Imran_Hossain_CV.pdf</td>
+                  <td><span class="tag tag-red">Rejected</span></td>
+                  <td><a href="#eval-form">Evaluate</a></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" name="app_ids[]" value="APP-203"></td>
+                  <td><code>APP-203</code></td>
+                  <td><span class="main-text">Nusrat Jahan</span><span class="sub-text">nusrat.jahan@gmail.com | +880 1815-223344</span></td>
+                  <td><span class="main-text">B.Sc. in CSE</span><span class="sub-text">CUET | CGPA 3.82</span></td>
+                  <td><div class="skill-list"><span class="skill-tag">React</span><span class="skill-tag">Node.js</span><span class="skill-tag">PHP</span><span class="skill-tag">PostgreSQL</span></div></td>
+                  <td>Oct 30, 2026</td>
+                  <td>Nusrat_Jahan_CV.pdf</td>
+                  <td><span class="tag tag-gray">Applied</span></td>
+                  <td><a href="#eval-form">Evaluate</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card-body">
+            <div class="bulk-row" id="bulk-row-box">
+              <div class="form-group">
+                <label for="bulk-status">Change Status for Selected</label>
+                <select id="bulk-status" name="bulk_status" required>
+                  <option value="Under Review">Under Review</option>
+                  <option value="Shortlisted">Shortlisted</option>
+                  <option value="Selected">Selected</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">Update Selected</button>
+            </div>
+            <div id="bulk-update-log" class="dom-output-list"></div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Individual Evaluation Form -->
+      <section id="eval-form" class="card">
+        <div class="card-head">
+          <div>
+            <h2>Candidate Evaluation</h2>
+            <p>Update a single applicant's status and add interview notes.</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="employer-eval-form" action="manage_applicants.html" method="POST" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="eval-app">Select Applicant</label>
+                <select id="eval-app" name="application_id" required>
+                  <option value="APP-206">APP-206 - Tanvir Ahmed (Shortlisted)</option>
+                  <option value="APP-204">APP-204 - Sadia Afrin (Selected)</option>
+                  <option value="APP-210">APP-210 - Rafiqul Islam (Shortlisted)</option>
+                  <option value="APP-211">APP-211 - Tasnim Tabassum (Under Review)</option>
+                  <option value="APP-212">APP-212 - Imran Hossain (Rejected)</option>
+                  <option value="APP-203">APP-203 - Nusrat Jahan (Applied)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="eval-status">New Status</label>
+                <select id="eval-status" name="status" required>
+                  <option value="Applied">Applied</option>
+                  <option value="Under Review">Under Review</option>
+                  <option value="Shortlisted" selected>Shortlisted</option>
+                  <option value="Selected">Selected</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="eval-notes">Interview Notes</label>
+              <textarea id="eval-notes" name="notes" rows="4" required minlength="10">Good PHP and MySQL skills. Recommended for the technical interview.</textarea>
+            </div>
+
+            <div class="form-buttons">
+              <button type="reset" class="btn btn-light">Reset</button>
+              <button type="submit" class="btn btn-primary">Save Evaluation</button>
+            </div>
+          </form>
+          <div id="employer-eval-list" class="dom-output-list"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 JobPortal. All rights reserved.</span>
+      <span>Employer Panel</span>
+    </div>
+  </footer>
+
+  <script src="validation.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Applicants - JobPortal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+      <a href="dashboard.html" class="logo">Job<span>Portal</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="review_applicants.html" class="active">Review Applicants</a></li>
+          <li><a href="candidate_evaluation.html">Candidate Evaluation</a></li>
+          <li><a href="account.html">Interviews &amp; Account</a></li>
+        </ul>
+      </nav>
+      <div class="user-box">
+        <span class="user-name">Farhana Yasmin</span>
+        <span class="user-role">Recruiter (U-105)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="dashboard.html">Dashboard</a><span>/</span>Review Applicants
+      </div>
+
+      <!-- Summary Card -->
+      <section class="card">
+        <div class="card-body">
+          <h1>Assigned Job Applicants</h1>
+          <p class="sub-text">Recruiter: Farhana Yasmin (U-105) | CareerHub BD</p>
+        </div>
+      </section>
+
+      <!-- Applicants Table -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Applicants List</h2>
+            <p>Filter by assigned job, candidate name, or skills.</p>
+          </div>
+          <form id="recruiter-filter-form" action="review_applicants.html" method="GET" class="filter-form" novalidate>
+            <div class="filter-field">
+              <label for="rec-job">Assigned Job</label>
+              <select id="rec-job" name="job">
+                <option value="all">All Assigned Jobs</option>
+                <option value="JOB-101">JOB-101 - Junior Web Developer</option>
+                <option value="JOB-106">JOB-106 - Backend Developer (PHP)</option>
+                <option value="JOB-103">JOB-103 - UI/UX Design Intern</option>
+                <option value="JOB-102">JOB-102 - IT Support Officer</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="rec-search">Search</label>
+              <input type="search" id="rec-search" name="q" maxlength="100" placeholder="Tanvir, PHP, CUET">
+            </div>
+            <div class="filter-field">
+              <label for="rec-sort">Sort By</label>
+              <select id="rec-sort" name="sort">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="name">Name (A-Z)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-light">Apply</button>
+            <button type="reset" class="btn btn-light">Reset</button>
+          </form>
+        </div>
+
+        <p id="recruiter-filter-msg" class="filter-msg"></p>
+
+        <form id="recruiter-bulk-form" action="review_applicants.html" method="POST" novalidate>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Select</th>
+                  <th>App ID</th>
+                  <th>Candidate &amp; Email</th>
+                  <th>Education &amp; Job</th>
+                  <th>Skills</th>
+                  <th>Applied</th>
+                  <th>CV File</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="recruiter-applicants-tbody">
+                <tr>
+                  <td><input type="checkbox" name="app_ids[]" value="APP-201"></td>
+                  <td><code>APP-201</code></td>
+                  <td><span class="main-text">Nusrat Jahan</span><span class="sub-text">nusrat.jahan@gmail.com</span></td>
+                  <td><span class="main-text">B.Sc. in CSE</span><span class="sub-text">CUET (CGPA 3.82) | JOB-106</span></td>
+                  <td><div class="skill-list"><span class="skill-tag">React</span><span class="skill-tag">Node.js</span><span class="skill-tag">PHP</span><span class="skill-tag">PostgreSQL</span></div></td>
+                  <td>Nov 20, 2026</td>
+                  <td>Nusrat_Jahan_CV.pdf</td>
+                  <td><span class="tag tag-blue">Shortlisted</span></td>
+                  <td><a href="candidate_evaluation.html?app=APP-201">Evaluate</a></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" name="app_ids[]" value="APP-203"></td>
+                  <td><code>APP-203</code></td>
+                  <td><span class="main-text">Nusrat Jahan</span><span class="sub-text">nusrat.jahan@gmail.com</span></td>
+                  <td><span class="main-text">B.Sc. in CSE</span><span class="sub-text">CUET (CGPA 3.82) | JOB-101</span></td>
+                  <td><div class="skill-list"><span class="skill-tag">React</span><span class="skill-tag">Node.js</span><span class="skill-tag">PHP</span><span class="skill-tag">PostgreSQL</span></div></td>
+                  <td>Oct 30, 2026</td>
+                  <td>Nusrat_Jahan_CV.pdf</td>
+                  <td><span class="tag tag-gray">Applied</span></td>
+                  <td><a href="candidate_evaluation.html?app=APP-203">Evaluate</a></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" name="app_ids[]" value="APP-211"></td>
+                  <td><code>APP-211</code></td>
+                  <td><span class="main-text">Tasnim Tabassum</span><span class="sub-text">tasnim.t@gmail.com</span></td>
+                  <td><span class="main-text">B.Sc. in IT</span><span class="sub-text">Jahangirnagar Univ. (CGPA 3.60) | JOB-101</span></td>
+                  <td><div class="skill-list"><span class="skill-tag">HTML/CSS</span><span class="skill-tag">React</span><span class="skill-tag">PHP</span><span class="skill-tag">Git</span></div></td>
+                  <td>Oct 28, 2026</td>
+                  <td>Tasnim_Tabassum_CV.pdf</td>
+                  <td><span class="tag tag-yellow">Under Review</span></td>
+                  <td><a href="candidate_evaluation.html?app=APP-211">Evaluate</a></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" name="app_ids[]" value="APP-210"></td>
+                  <td><code>APP-210</code></td>
+                  <td><span class="main-text">Rafiqul Islam</span><span class="sub-text">rafiq.islam@gmail.com</span></td>
+                  <td><span class="main-text">B.Sc. in EEE</span><span class="sub-text">BUET (CGPA 3.72) | JOB-101</span></td>
+                  <td><div class="skill-list"><span class="skill-tag">Node.js</span><span class="skill-tag">Python</span><span class="skill-tag">MySQL</span><span class="skill-tag">Linux</span></div></td>
+                  <td>Oct 27, 2026</td>
+                  <td>Rafiqul_Islam_CV.pdf</td>
+                  <td><span class="tag tag-blue">Shortlisted</span></td>
+                  <td><a href="candidate_evaluation.html?app=APP-210">Evaluate</a></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" name="app_ids[]" value="APP-206"></td>
+                  <td><code>APP-206</code></td>
+                  <td><span class="main-text">Tanvir Ahmed</span><span class="sub-text">tanvir.ahmed@gmail.com</span></td>
+                  <td><span class="main-text">B.Sc. in Computer Science</span><span class="sub-text">Dhaka University (CGPA 3.75) | JOB-101</span></td>
+                  <td><div class="skill-list"><span class="skill-tag">PHP</span><span class="skill-tag">MySQL</span><span class="skill-tag">React</span><span class="skill-tag">JavaScript</span></div></td>
+                  <td>Oct 24, 2026</td>
+                  <td>Tanvir_Ahmed_CV.pdf</td>
+                  <td><span class="tag tag-blue">Shortlisted</span></td>
+                  <td><a href="candidate_evaluation.html?app=APP-206">Evaluate</a></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" name="app_ids[]" value="APP-208"></td>
+                  <td><code>APP-208</code></td>
+                  <td><span class="main-text">Tanvir Ahmed</span><span class="sub-text">tanvir.ahmed@gmail.com</span></td>
+                  <td><span class="main-text">B.Sc. in Computer Science</span><span class="sub-text">Dhaka University (CGPA 3.75) | JOB-106</span></td>
+                  <td><div class="skill-list"><span class="skill-tag">PHP</span><span class="skill-tag">MySQL</span><span class="skill-tag">React</span><span class="skill-tag">JavaScript</span></div></td>
+                  <td>Oct 20, 2026</td>
+                  <td>Tanvir_Ahmed_CV.pdf</td>
+                  <td><span class="tag tag-gray">Applied</span></td>
+                  <td><a href="candidate_evaluation.html?app=APP-208">Evaluate</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card-body">
+            <div class="bulk-row">
+              <div class="form-group">
+                <label for="rec-bulk-status">Update Status for Selected</label>
+                <select id="rec-bulk-status" name="bulk_status" required>
+                  <option value="Under Review">Under Review</option>
+                  <option value="Shortlisted">Shortlisted</option>
+                  <option value="Selected">Selected</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">Update Selected</button>
+            </div>
+            <div id="recruiter-bulk-log" class="dom-output-list"></div>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 JobPortal. All rights reserved.</span>
+      <span>Recruiter Panel</span>
+    </div>
+  </footer>
+
+  <script src="validation.js"></script>
+</body>
+</html>
